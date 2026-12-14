@@ -525,6 +525,65 @@ window.__decor={key,preview,name:pal.n,moon,mist,snow};
 </section>
 
 <style>
+.str{background:var(--field)}
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,2.4vw,28px);align-items:center}
+@media(max-width:760px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+.jeu h2{font-size:clamp(30px,3.6vw,40px)}
+.jrow{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:20px}
+.jrow .go{width:auto;margin:0;padding:0 24px;min-height:50px;font-size:16px}
+.jbest{margin:0;color:var(--muted);font-size:15px}
+.jprev{position:relative;min-height:260px;border-radius:18px;overflow:hidden;cursor:pointer}
+.jprev>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.jprev .jt{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.jprev .jd{fill:var(--accent)}
+.jprev text{font:600 15px Figtree,system-ui,sans-serif;fill:var(--ink)}
+.jo{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:hidden}
+.jo[hidden]{display:none}
+#jcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.jhud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:12px max(16px,calc((100% - 600px)/2));pointer-events:none}
+.jhud>*{pointer-events:auto}
+.jalt{margin:0;margin-right:auto;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(26px,4vw,36px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.jtime{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-variant-numeric:tabular-nums}
+.jhud .ghost{margin:0;background:var(--panel)}
+.jend{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--bg) 55%,transparent);overflow:auto}
+.jend[hidden]{display:none}
+.jcard{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,32px);width:min(520px,100%);text-align:center}
+.jcard h2{font-size:clamp(40px,8vw,60px);font-variant-numeric:tabular-nums}
+.jverd{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(20px,3.4vw,25px);line-height:1.25;margin:12px 0 0;text-wrap:balance}
+.jstats{color:var(--muted);margin:12px 0 0;font-size:15px}
+.jrec{margin:8px 0 0;font-weight:700;color:var(--accent)}
+</style>
+<section class="band jeu">
+  <div class="wrap jgrid">
+    <div>
+      <h2>Le couloir des sollicitations</h2>
+      <p class="lede">Trente secondes de montée. D'en haut tombent des « t'as deux minutes ? », des « petite question » et des réunions décalées. Esquive-les, attrape les cafés. Chaque sollicitation qui te touche, tu y réponds oui. Par réflexe.</p>
+      <div class="jrow"><button class="go" id="jgo" type="button">Attaquer la montée</button><p class="jbest" id="jbest"></p></div>
+    </div>
+    <div class="jprev" id="jprev" aria-hidden="true">
+      <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s3"/><stop offset=".6" class="s2"/><stop offset="1" class="s1"/></linearGradient></defs>
+        <rect width="600" height="300" fill="url(#jsky)"/>
+        <path class="m2" d="M0 0 H150 L130 40 L158 80 L124 130 L150 170 L118 220 L146 260 L126 300 H0Z"/>
+        <path class="m2" d="M600 0 H452 L474 46 L444 92 L478 140 L450 186 L482 232 L456 300 H600Z"/>
+        <g transform="translate(196 40) rotate(-3)"><rect class="jt" width="150" height="34" rx="10"/><circle class="jd" cx="16" cy="17" r="5"/><text x="28" y="22">T'as 2 min ?</text></g>
+        <g transform="translate(300 104) rotate(2)"><rect class="jt" width="140" height="34" rx="10"/><circle class="jd" cx="16" cy="17" r="5"/><text x="28" y="22">Pour hier</text></g>
+        <g transform="translate(176 150) rotate(-1)"><rect class="jt" width="168" height="34" rx="10"/><circle class="jd" cx="16" cy="17" r="5"/><text x="28" y="22">Petite question</text></g>
+        <g transform="translate(392 186)"><path d="M-12 -10 H12 L9 14 H-9Z" fill="#fff" stroke="#2a2145" stroke-width="2"/><path d="M12 -5 q9 0 7 8 q-2 5 -9 4" fill="none" stroke="#2a2145" stroke-width="2"/><ellipse cx="0" cy="-10" rx="12" ry="3" fill="#6b4226"/><path d="M-4 -18 q-4 -6 0 -10 M4 -18 q-4 -6 0 -10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>
+        <g transform="translate(300 286)">
+          <path d="M-5 -18 L-8 0 M5 -18 L9 0" stroke="#2a2145" stroke-width="5" stroke-linecap="round"/>
+          <rect x="-24" y="-44" width="15" height="23" rx="5" style="fill:var(--accent)"/>
+          <rect x="-10" y="-42" width="20" height="26" rx="6" fill="#8572c4"/>
+          <path d="M12 -28 L20 0" stroke="#7a5a3a" stroke-width="3" stroke-linecap="round"/>
+          <circle cy="-52" r="10" fill="#f1c7a6"/>
+          <path d="M-10 -54 a10 10 0 0 1 20 0z" style="fill:var(--accent)"/><circle cy="-66" r="3.5" style="fill:var(--accent)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
 .str h2{font-size:clamp(30px,3.6vw,40px)}
 .lede{color:var(--muted);margin:10px 0 0;max-width:40em}
 .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
@@ -606,6 +665,20 @@ footer p{margin:0}
     <div class="chead"><div><h2 id="ctitle">Carnet de cimes</h2><p id="cstats"></p></div><button class="ghost" id="cclose" type="button">Fermer</button></div>
     <div class="stamps" id="stamps"></div>
     <p class="chint">Un nouveau sommet se dresse derrière le refuge chaque jour. Certains sont rares. Reviens demain pour le suivant.</p>
+  </div>
+</div>
+<div class="jo" id="jo" hidden role="dialog" aria-modal="true" aria-labelledby="jtitle">
+  <h2 class="sr" id="jtitle">Le couloir des sollicitations</h2>
+  <canvas id="jcv" aria-label="Le couloir : déplace la randonneuse à gauche et à droite"></canvas>
+  <div class="jhud"><p class="jalt" id="jalt" aria-live="off">1 200 m</p><p class="jtime" id="jtime">30 s</p><button class="ghost" id="jclose" type="button">Quitter</button></div>
+  <div class="jend" id="jend" hidden>
+    <div class="jcard" aria-live="polite">
+      <h2 id="jres"></h2>
+      <p class="jverd" id="jverd"></p>
+      <p class="jstats" id="jstats"></p>
+      <p class="jrec" id="jrec"></p>
+      <div class="sbtns"><button class="go" id="jagain" type="button">Remonter</button><button class="ghost" id="jquit" type="button">Retour au refuge</button></div>
+    </div>
   </div>
 </div>
 <script>
@@ -1374,6 +1447,203 @@ $('#sstop').addEventListener('click',closeStretch);
 $('#sskip').addEventListener('click',()=>{if(S&&!S.done){chime(false);nextStep()}});
 $('#schain').addEventListener('click',()=>openStretch(todayEx.slice()));
 scards.forEach(c=>c.querySelector('button').addEventListener('click',()=>openStretch([c.dataset.k])));
+
+/* ---------- Le couloir des sollicitations : mini-jeu de 30 s ---------- */
+const jo=$('#jo'),jcv=$('#jcv'),jx=jcv.getContext('2d'),jend=$('#jend');
+const JREQ=["T'as 2 min ?","Petite question","Urgent !!","Tu as vu mon mail ?","On se cale un point ?","Tu peux valider ?","Je te mets en copie","Vite fait ?","C'est bloquant","Pour hier","Relance","Tu es dispo ?","Tu peux relire ?","Excel a planté","Réunion décalée","Juste un truc","Tu as 5 min ?","Re-relance","Point rapide ?","Je te transfère","C'est toi qui gères ?","On en parle ?","Tu as une seconde ?","Ça te dit quelque chose ?"];
+const JYES=["Oui, bien sûr !","Pas de souci !","Je regarde ça !","Avec plaisir !","Je m'en occupe !","Aucun problème !","Je te fais ça !","Ça marche !"];
+const JDUR=window.__JEU_S||30,JBASE=1200;
+let J=null,jOpener=null,jRaf=0;
+const jRec={get(){try{const v=JSON.parse(store.get('refuge-jeu'));return v&&typeof v.best==='number'?v:{best:0,n:0}}catch(e){return{best:0,n:0}}},set(v){store.set('refuge-jeu',JSON.stringify(v))}};
+const jm=n=>Math.round(n).toLocaleString('fr-FR')+' m';
+const jpick=a=>a[Math.floor(Math.random()*a.length)];
+function jBest(){const r=jRec.get();$('#jbest').textContent=r.best?`Record : ${jm(r.best)}`:''}
+jBest();
+function jColors(){
+  const p=document.createElement('i');p.style.cssText='position:absolute;visibility:hidden';jo.appendChild(p);
+  const get=v=>{p.style.color='';p.style.color=v;return getComputedStyle(p).color};
+  const c={ink:get('var(--ink)'),panel:get('var(--panel)'),line:get('var(--line)'),accent:get('var(--accent)'),dark:get('light-dark(rgb(0, 0, 0), rgb(255, 255, 255))')==='rgb(255, 255, 255)'};
+  p.remove();return c;
+}
+function jSize(){
+  const r=jcv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
+  J.W=r.width;J.H=r.height;jcv.width=Math.round(r.width*d);jcv.height=Math.round(r.height*d);jx.setTransform(d,0,0,d,0,0);
+  J.k=Math.max(.8,Math.min(1.2,Math.min(J.H/760,J.W/420)));
+  J.lw=Math.min(J.W-24,560);J.lx=(J.W-J.lw)/2;J.py=J.H-Math.max(40,J.H*.08);
+  J.px=Math.max(J.lx+16*J.k,Math.min(J.lx+J.lw-16*J.k,J.px==null?J.W/2:J.px));
+}
+function jStart(){
+  J={c:jColors(),t:0,phase:'count',cd:3,alt:JBASE,hits:0,dodged:0,cafes:0,objs:[],floats:[],spawn:.4,bonus:2.2,marm:false,shield:0,inv:0,say:'',sayT:0,shake:0,keys:{},tx:null,px:null,face:1,walk:0,wall:Array.from({length:40},()=>Math.random()),last:performance.now(),paused:document.hidden,hud:''};
+  jSize();jend.hidden=true;$('#jclose').focus();
+  cancelAnimationFrame(jRaf);jRaf=requestAnimationFrame(jLoop);
+}
+function jOpen(){audio();if(run)stop();jOpener=document.activeElement;setInert(true);jo.hidden=false;jStart()}
+function jClose(){cancelAnimationFrame(jRaf);J=null;jo.hidden=true;setInert(false);jBest();(jOpener&&jOpener.focus&&jOpener.isConnected?jOpener:$('#jgo')).focus()}
+function jLoop(now){
+  if(!J)return;
+  const dt=J.paused?0:Math.min(.05,Math.max(0,(now-J.last)/1000));J.last=now;
+  jStep(dt);if(!J)return;jDraw();
+  if(J.phase!=='end')jRaf=requestAnimationFrame(jLoop);
+}
+function jSpawn(type,f){
+  const k=J.k;let w,h,text='';
+  if(type==='req'){text=jpick(JREQ);jx.font=`600 ${Math.round(15*k)}px Figtree,system-ui,sans-serif`;w=Math.min(jx.measureText(text).width+36*k,J.lw-8);h=32*k}
+  else{w=h=(type==='marmotte'?42:34)*k}
+  const x=J.lx+w/2+Math.random()*(J.lw-w);
+  const vy=(type==='req'?150+200*f:120+70*f)*k*(.85+Math.random()*.3);
+  J.objs.push({type,x,y:-h,w,h,text,vy,ph:Math.random()*6});
+}
+function jFloat(x,y,txt,big){J.floats.push({x:Math.max(J.lx+70,Math.min(J.lx+J.lw-70,x)),y,txt,t:1.3,big:!!big})}
+function jMove(dt){
+  const k=J.k,dir=(J.keys.r?1:0)-(J.keys.l?1:0);
+  if(dir){J.tx=null;J.px+=dir*560*k*dt;J.face=dir}
+  else if(J.tx!=null){const d=J.tx-J.px,m=Math.min(Math.abs(d),1000*k*dt);J.px+=Math.sign(d)*m;if(Math.abs(d)>3)J.face=Math.sign(d)}
+  J.px=Math.max(J.lx+16*k,Math.min(J.lx+J.lw-16*k,J.px));
+  if(J.phase==='play')J.walk+=dt*10;
+}
+function jStep(dt){
+  jMove(dt);
+  if(J.phase==='count'){J.cd-=dt;if(J.cd<=0){J.phase='play';jFloat(J.W/2,J.H*.42,'Grimpe !',true)}jHud();return}
+  J.t+=dt;const f=Math.min(1,J.t/JDUR),k=J.k;
+  J.alt+=55*dt;
+  if((J.spawn-=dt)<=0){J.spawn=(.85-.5*f)*(.75+Math.random()*.5)*Math.pow(560/J.lw,.75);jSpawn('req',f)}
+  if((J.bonus-=dt)<=0){J.bonus=2.4+Math.random()*2;jSpawn(Math.random()<.62?'cafe':'choco',f)}
+  if(!J.marm&&J.t>JDUR*.45){J.marm=true;jSpawn('marmotte',f)}
+  J.shield=Math.max(0,J.shield-dt);J.inv=Math.max(0,J.inv-dt);J.sayT=Math.max(0,J.sayT-dt);J.shake=Math.max(0,J.shake-dt);
+  const hx=J.px-14*k,hy=J.py-58*k,hw=28*k,hh=58*k;
+  for(const o of J.objs){
+    o.y+=o.vy*dt;
+    if(o.x-o.w/2+4*k<hx+hw&&o.x+o.w/2-4*k>hx&&o.y-o.h/2+3*k<hy+hh&&o.y+o.h/2-3*k>hy){
+      o.dead=true;
+      if(o.type==='req'){
+        if(J.shield>0){jFloat(o.x,o.y,'La marmotte : « Elle est occupée. »')}
+        else if(J.inv<=0){J.hits++;J.alt=Math.max(JBASE,J.alt-100);J.inv=.8;J.say=jpick(JYES);J.sayT=1.4;J.shake=.25;jFloat(o.x,o.y,'−100 m');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+      }else if(o.type==='cafe'){J.alt+=150;J.cafes++;jFloat(o.x,o.y,'Café : +150 m');chime(false)}
+      else if(o.type==='choco'){J.alt+=100;J.cafes++;jFloat(o.x,o.y,'Chocolat : +100 m');chime(false)}
+      else{J.shield=5;jFloat(J.W/2,J.H*.42,'Les marmottes prennent les messages',true);chime(false)}
+    }
+  }
+  J.objs=J.objs.filter(o=>{if(o.dead)return false;if(o.y-o.h/2>J.H){if(o.type==='req')J.dodged++;return false}return true});
+  J.floats.forEach(x=>{x.t-=dt;x.y-=26*dt});J.floats=J.floats.filter(x=>x.t>0);
+  jHud();
+  if(J.t>=JDUR)jEnd();
+}
+function jHud(){const s=`${jm(J.alt)}|${Math.max(0,Math.ceil(JDUR-J.t))}`;if(s===J.hud)return;J.hud=s;const[a,b]=s.split('|');$('#jalt').textContent=a;$('#jtime').textContent=b+' s'}
+function jRR(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function jWall(x,edge,side){
+  const p=J.alt*1.8,step=40,n=Math.ceil(J.H/step)+3,base=Math.floor(p/step);
+  x.beginPath();x.moveTo(side<0?-20:J.W+20,-step*2);
+  for(let i=-2;i<n;i++){const y=i*step+(p%step),j=J.wall[(((i-base)%40)+40)%40];x.lineTo(edge-side*(4+j*22),y)}
+  x.lineTo(side<0?-20:J.W+20,J.H+step*2);x.closePath();x.fill();
+}
+function jObj(x,o){
+  const k=J.k;x.save();x.translate(o.x,o.y);
+  if(o.type==='req'){
+    x.rotate(Math.sin(o.ph+o.y/70)*.05);
+    x.shadowColor='rgba(20,10,40,.22)';x.shadowBlur=10;x.shadowOffsetY=3;
+    x.fillStyle=J.c.panel;jRR(x,-o.w/2,-o.h/2,o.w,o.h,10*k);x.fill();
+    x.shadowColor='transparent';x.strokeStyle=J.c.line;x.lineWidth=1.5;x.stroke();
+    x.fillStyle=J.c.accent;x.beginPath();x.arc(-o.w/2+15*k,0,5*k,0,7);x.fill();
+    x.fillStyle=J.c.ink;x.font=`600 ${Math.round(15*k)}px Figtree,system-ui,sans-serif`;x.textBaseline='middle';x.fillText(o.text,-o.w/2+27*k,1);
+  }else if(o.type==='cafe'){
+    x.scale(k,k);x.lineWidth=2;x.strokeStyle='#2a2145';
+    x.strokeStyle='rgba(255,255,255,.85)';x.lineCap='round';x.beginPath();x.moveTo(-4,-14);x.quadraticCurveTo(-8,-20,-4,-25);x.moveTo(4,-14);x.quadraticCurveTo(0,-20,4,-25);x.stroke();
+    x.strokeStyle='#2a2145';x.fillStyle='#fff';x.beginPath();x.moveTo(-13,-9);x.lineTo(13,-9);x.lineTo(10,15);x.lineTo(-10,15);x.closePath();x.fill();x.stroke();
+    x.beginPath();x.moveTo(12,-4);x.quadraticCurveTo(22,-3,19,6);x.quadraticCurveTo(17,10,11,9);x.stroke();
+    x.fillStyle='#6b4226';x.beginPath();x.ellipse(0,-9,13,3.5,0,0,7);x.fill();
+  }else if(o.type==='choco'){
+    x.scale(k,k);x.rotate(Math.sin(o.ph+o.y/50)*.3);x.fillStyle='#5a3424';jRR(x,-15,-12,30,24,3);x.fill();
+    x.strokeStyle='#7d4c36';x.lineWidth=2;x.beginPath();x.moveTo(-5,-12);x.lineTo(-5,12);x.moveTo(5,-12);x.lineTo(5,12);x.moveTo(-15,0);x.lineTo(15,0);x.stroke();
+  }else{
+    x.scale(k,k);x.fillStyle='rgba(255,214,120,.35)';x.beginPath();x.arc(0,0,26,0,7);x.fill();
+    x.fillStyle='#a8794f';[[-9,-12],[9,-12]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,4.5,0,7);x.fill()});
+    x.beginPath();x.ellipse(0,0,15,14,0,0,7);x.fill();x.fillStyle='#dcb68e';x.beginPath();x.ellipse(0,6,8,6,0,0,7);x.fill();
+    x.fillStyle='#2a2145';[[-5,-3],[5,-3],[0,3]].forEach(([a,b],i)=>{x.beginPath();x.arc(a,b,i<2?2.2:2,0,7);x.fill()});
+    x.fillStyle='#fff';x.fillRect(-1.8,5,3.6,4.5);
+  }
+  x.restore();
+}
+function jHiker(x){
+  const k=J.k,f=J.face||1,w=Math.sin(J.walk)*5;
+  x.save();x.translate(J.px,J.py);x.scale(k,k);
+  if(J.shield>0){x.strokeStyle=J.c.accent;x.lineWidth=3;x.setLineDash([6,6]);x.globalAlpha=Math.min(1,J.shield);x.beginPath();x.arc(0,-30,44,0,7);x.stroke();x.setLineDash([]);x.globalAlpha=1}
+  if(J.inv>0&&Math.floor(J.inv*12)%2)x.globalAlpha=.4;
+  x.lineCap='round';x.strokeStyle='#2a2145';x.lineWidth=5;
+  x.beginPath();x.moveTo(-5,-20);x.lineTo(-5+w,0);x.moveTo(5,-20);x.lineTo(5-w,0);x.stroke();
+  x.fillStyle=J.c.accent;jRR(x,-f*16-7,-46,14,24,5);x.fill();
+  x.fillStyle=J.c.dark?'#7a68c0':'#8572c4';jRR(x,-10,-44,20,27,6);x.fill();
+  x.strokeStyle='#7a5a3a';x.lineWidth=3;x.beginPath();x.moveTo(f*12,-30);x.lineTo(f*19+w*.4,0);x.stroke();
+  x.fillStyle='#f1c7a6';x.beginPath();x.arc(0,-54,10,0,7);x.fill();
+  x.fillStyle='#2a2145';x.beginPath();x.arc(f*4,-54,1.6,0,7);x.fill();
+  x.fillStyle=J.c.accent;x.beginPath();x.arc(0,-56,10.5,Math.PI,0);x.closePath();x.fill();x.beginPath();x.arc(0,-69,3.8,0,7);x.fill();
+  x.restore();
+}
+function jBubble(x,txt,cx,cy,k){
+  x.font=`700 ${Math.round(16*k)}px Figtree,system-ui,sans-serif`;
+  const w=x.measureText(txt).width+24*k,h=34*k,X=Math.max(8,Math.min(J.W-w-8,cx-w/2)),Y=cy-h;
+  x.fillStyle='#fff';x.strokeStyle='#2a2145';x.lineWidth=2;jRR(x,X,Y,w,h,12*k);x.fill();x.stroke();
+  x.beginPath();x.moveTo(cx-6*k,Y+h-1);x.lineTo(cx,Y+h+9*k);x.lineTo(cx+6*k,Y+h-1);x.fill();
+  x.fillStyle='#2a2145';x.textBaseline='middle';x.fillText(txt,X+12*k,Y+h/2+1);
+}
+function jDraw(){
+  const x=jx,{W,H,k}=J;x.save();
+  if(J.shake>0&&!still)x.translate((Math.random()-.5)*14*J.shake,0);
+  const S=J.c.dark?['#0e0d26','#2a2350','#4a3566']:['#a9bdf0','#f2bcd6','#ffc9a3'];
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,S[0]);g.addColorStop(.6,S[1]);g.addColorStop(1,S[2]);x.fillStyle=g;x.fillRect(-20,0,W+40,H);
+  x.fillStyle=J.c.dark?'#2e2858':'#c4b2e6';jWall(x,J.lx-2,-1);jWall(x,J.lx+J.lw+2,1);
+  x.fillStyle=J.c.dark?'#1f1a3e':'#9d88d6';jWall(x,J.lx-14,-1);jWall(x,J.lx+J.lw+14,1);
+  J.objs.forEach(o=>jObj(x,o));
+  jHiker(x);
+  if(J.sayT>0)jBubble(x,J.say,J.px,J.py-80*k,k);
+  J.floats.forEach(fl=>{x.globalAlpha=Math.min(1,fl.t/.5);x.fillStyle=J.c.ink;x.textAlign='center';x.textBaseline='middle';
+    x.font=fl.big?`400 ${Math.round(34*k)}px "DM Serif Display",Georgia,serif`:`700 ${Math.round(16*k)}px Figtree,system-ui,sans-serif`;
+    if(fl.big){x.lineWidth=5;x.strokeStyle=J.c.panel;x.strokeText(fl.txt,fl.x,fl.y)}x.fillText(fl.txt,fl.x,fl.y);x.globalAlpha=1;x.textAlign='start'});
+  if(J.phase==='count'){
+    x.textAlign='center';x.textBaseline='middle';x.fillStyle=J.c.ink;
+    x.font=`400 ${Math.round(96*k)}px "DM Serif Display",Georgia,serif`;x.fillText(String(Math.ceil(J.cd)),W/2,H*.4);
+    x.font=`600 ${Math.round(17*k)}px Figtree,system-ui,sans-serif`;
+    x.fillText(matchMedia('(pointer:coarse)').matches?'Glisse ton doigt pour te déplacer':'Flèches ← → ou la souris pour te déplacer',W/2,H*.4+70*k);
+    x.textAlign='start';
+  }
+  x.restore();
+}
+function jEnd(){
+  J.phase='end';cancelAnimationFrame(jRaf);jDraw();
+  const alt=Math.round(J.alt),n=J.hits,pk=+($('#peakAlt').textContent||'').replace(/\D/g,''),pn=$('#peakName').textContent.trim(),r=jRec.get(),rec=alt>r.best;
+  jRec.set({best:Math.max(r.best,alt),n:(r.n||0)+1});
+  $('#jres').textContent=jm(alt);
+  $('#jverd').textContent=fr(n===0?"Zéro « oui » en trente secondes. Tu as le droit d'encadrer ce score."
+    :n===1?"Un seul « pas de souci ». Pour un jour de semaine, c'est un exploit."
+    :n<=4?`Tu as dit oui ${n} fois. C'est moins qu'un lundi normal.`
+    :`Tu as dit oui ${n} fois. Quelque part, un agenda vient de se remplir tout seul.`);
+  const s=v=>v>1?'s':'';
+  let st=`${J.dodged} sollicitation${s(J.dodged)} esquivée${s(J.dodged)}, ${J.cafes} douceur${s(J.cafes)} attrapée${s(J.cafes)}.`;
+  if(pk)st+=alt>=pk?` Tu es plus haut que le sommet du jour (${pn}, ${jm(pk)}).`:` Le sommet du jour (${pn}) est encore ${jm(pk-alt)} plus haut.`;
+  $('#jstats').textContent=fr(st);
+  $('#jrec').textContent=rec&&r.best?'Nouveau record du refuge.':rec?'Premier record posé.':`Record : ${jm(r.best)}.`;
+  jend.hidden=false;$('#jagain').focus();chime(true);
+}
+$('#jgo').addEventListener('click',jOpen);
+$('#jprev').addEventListener('click',jOpen);
+$('#jclose').addEventListener('click',jClose);
+$('#jquit').addEventListener('click',jClose);
+$('#jagain').addEventListener('click',jStart);
+const JL=['ArrowLeft','q','Q','a','A'],JRt=['ArrowRight','d','D'];
+document.addEventListener('keydown',e=>{
+  if(jo.hidden||!J)return;
+  if(e.key==='Escape'){e.preventDefault();jClose();return}
+  if(e.key==='Tab'){const f=[...jo.querySelectorAll('button')].filter(b=>b.offsetParent);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}return}
+  if(J.phase==='end')return;
+  if(JL.includes(e.key)){e.preventDefault();J.keys.l=true}else if(JRt.includes(e.key)){e.preventDefault();J.keys.r=true}
+});
+document.addEventListener('keyup',e=>{if(!J)return;if(JL.includes(e.key))J.keys.l=false;else if(JRt.includes(e.key))J.keys.r=false});
+let jDown=false;
+jcv.addEventListener('pointerdown',e=>{if(!J)return;jDown=true;try{jcv.setPointerCapture(e.pointerId)}catch(_){}J.tx=e.clientX-jcv.getBoundingClientRect().left});
+jcv.addEventListener('pointermove',e=>{if(!J)return;if(jDown||e.pointerType==='mouse')J.tx=e.clientX-jcv.getBoundingClientRect().left});
+['pointerup','pointercancel'].forEach(t=>jcv.addEventListener(t,()=>{jDown=false}));
+addEventListener('resize',()=>{if(J){jSize();if(J.phase==='end')jDraw()}});
+document.addEventListener('visibilitychange',()=>{if(!J)return;J.paused=document.hidden;J.last=performance.now()});
+addEventListener('blur',()=>{if(J){J.keys={}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sf.hidden){e.preventDefault();closeStretch()}else if(e.key==='Tab'&&!sf.hidden){const f=[...sf.querySelectorAll('button')].filter(b=>!b.hidden);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 
 }

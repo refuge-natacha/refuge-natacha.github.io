@@ -31,9 +31,10 @@ Petit site offert à Natacha (ma manager) pour un Secret Santa : une page pour s
 - **Pauses** : respiration, 3 min, 5 min ; sons synthétisés en Web Audio (vent, ruisseau, feu, cloche…) ; panneau plein écran « Natacha est au refuge ».
 - **Couteau suisse** : 6 lames = les casquettes du jour (modifiables), on les replie une à une ; la dernière lance la pause ; récap « tire-bouchon » le soir.
 - **Le cri de la vallée** : on écrit ce qui agace, l'écho le déforme, une marmotte commente ; version « envoyable sur Teams » ; compteur mensuel.
+- **Le couloir des sollicitations** : mini-jeu de 30 s (canvas). La randonneuse esquive des « T'as 2 min ? » qui tombent, attrape cafés et chocolats (+150 / +100 m), une marmotte la protège 5 s. Chaque touche lui fait dire « Oui, bien sûr ! » (−100 m). Altitude finale comparée au Sommet du jour, record gardé. Commandes : flèches, Q/D, souris ou doigt. `window.__JEU_S` raccourcit la partie (tests).
 - **Étirements** : 3 par jour, guidés en plein écran avec bips (chaque étirement dure 30 ou 40 s, en multiples ronds).
 
-Données locales (`localStorage`) : `refuge-ciel`, `refuge-son`, `refuge-vol`, `refuge-kind`, `refuge-deck-*`, `refuge-cimes`, `refuge-couteau`, `refuge-echo`.
+Données locales (`localStorage`) : `refuge-ciel`, `refuge-son`, `refuge-vol`, `refuge-kind`, `refuge-deck-*`, `refuge-cimes`, `refuge-couteau`, `refuge-echo`, `refuge-jeu`.
 
 ## Tests
 
@@ -55,6 +56,7 @@ python3 outils/tests/knife2.py    # couteau suisse complet
 python3 outils/tests/mod3.py      # étirements enchaînés + cri de la vallée
 python3 outils/tests/feat.py      # panneau, carnet, sommet du jour
 python3 outils/tests/decorfit.py  # décor stable sur de nombreuses dates
+python3 outils/tests/jeu.py       # mini-jeu : ouverture, déplacement, fin, record, Échap, focus
 ```
 
 Chaque script doit finir par `errors []` (aucune erreur JavaScript). `hero.py`, `figs.py` et `echo2.py` produisent surtout des captures à regarder.
