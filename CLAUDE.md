@@ -27,6 +27,7 @@ Petit site offert à Natacha (ma manager) pour un Secret Santa : une page pour s
 
 - **Décor du jour** : généré à partir de la date (PRNG mulberry32 sur un hash de la date) ; palettes selon la saison, vraie phase de lune, neige et brume aléatoires, givre et neige forcés les 24-25 décembre. Mode nuit.
 - **Le paysage se laisse toucher** : drapeau (zone invisible `.fhit` agrandie pour le doigt), soleil ou lune, refuge (fumée), chamois et, la nuit, le ciel (étoile filante) répondent au clic par une bulle (`.sbub`, banque `EGG`). Un des « mots » donne l'indice. `.top` et `.state` laissent passer les clics (`pointer-events:none`, sauf leurs boutons).
+- **Mot d'accueil** : à la première visite seulement (clé `refuge-bienvenue`), signé « Ton Secret Santa ». Jamais montré aux tests automatiques (`navigator.webdriver`) ni en aperçu `#jour-…`.
 - **Sommet du jour** (panneau jaune) et **carnet** de tampons des sommets visités.
 - **Le mot du refuge** : onglets Mot / Blague / Citation (banques `MSG`, `CTX`, `JOKES`, `CIT`).
 - **Pauses** : respiration, 3 min, 5 min ; sons synthétisés en Web Audio (vent, ruisseau, feu, cloche…) ; panneau plein écran « Natacha est au refuge ».
@@ -35,7 +36,7 @@ Petit site offert à Natacha (ma manager) pour un Secret Santa : une page pour s
 - **Le couloir des sollicitations** : mini-jeu de 30 s (canvas). La randonneuse esquive des « T'as 2 min ? » qui tombent, attrape cafés et chocolats (+150 / +100 m), une marmotte la protège 5 s. Chaque touche lui fait dire « Oui, bien sûr ! » (−100 m). Altitude finale comparée au Sommet du jour, record gardé. Commandes : flèches, Q/D, souris ou doigt. `window.__JEU_S` raccourcit la partie (tests).
 - **Étirements** : 3 par jour, guidés en plein écran avec bips (chaque étirement dure 30 ou 40 s, en multiples ronds).
 
-Données locales (`localStorage`) : `refuge-ciel`, `refuge-son`, `refuge-vol`, `refuge-kind`, `refuge-deck-*`, `refuge-cimes`, `refuge-couteau`, `refuge-echo`, `refuge-jeu`.
+Données locales (`localStorage`) : `refuge-ciel`, `refuge-son`, `refuge-vol`, `refuge-kind`, `refuge-deck-*`, `refuge-cimes`, `refuge-couteau`, `refuge-echo`, `refuge-jeu`, `refuge-bienvenue`.
 
 ## Tests
 
@@ -59,6 +60,7 @@ python3 outils/tests/feat.py      # panneau, carnet, sommet du jour
 python3 outils/tests/decorfit.py  # décor stable sur de nombreuses dates
 python3 outils/tests/jeu.py       # mini-jeu : ouverture, déplacement, fin, record, Échap, focus
 python3 outils/tests/bonus.py     # surprises du paysage : bulles, fumée, étoile filante
+python3 outils/tests/bienvenue.py # mot d'accueil : une seule fois, Échap, focus
 ```
 
 Chaque script doit finir par `errors []` (aucune erreur JavaScript). `hero.py`, `figs.py` et `echo2.py` produisent surtout des captures à regarder.

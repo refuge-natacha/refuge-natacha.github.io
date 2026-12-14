@@ -686,6 +686,28 @@ footer p{margin:0}
     <p class="chint">Un nouveau sommet se dresse derrière le refuge chaque jour. Certains sont rares. Reviens demain pour le suivant.</p>
   </div>
 </div>
+<div class="bienv" id="bienv" hidden role="dialog" aria-modal="true" aria-labelledby="btitle">
+  <div class="bcard">
+    <p class="bk">Refuge · ouvert toute l'année</p>
+    <h2 id="btitle">Tu as trouvé le refuge.</h2>
+    <p>La montagne que tu viens de scanner mène ici. C'est ouvert tout le temps, sans réservation, et personne ne viendra te demander si tu as deux minutes.</p>
+    <p class="bm">Le décor change chaque jour. Il y a une pause guidée, des blagues pas toujours fines, un couteau suisse à replier et un couloir où les sollicitations tombent du ciel. Le paysage, lui, réagit quand on le touche.</p>
+    <p class="bsig">Ton Secret Santa</p>
+    <button class="go" id="bgo" type="button">Entrer</button>
+  </div>
+</div>
+<style>
+.bienv{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;overflow:auto;background:color-mix(in srgb,#100d20 45%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.bienv[hidden]{display:none}
+.bcard{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,34px);width:min(480px,100%);box-shadow:0 20px 60px rgba(20,10,40,.35);animation:bup .8s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes bup{from{opacity:0;transform:translateY(28px) scale(.97)}}
+.bk{margin:0;color:var(--accent);font-weight:700;font-size:14px}
+.bcard h2{font-size:clamp(32px,6vw,44px);margin-top:8px;text-wrap:balance}
+.bcard p{margin:12px 0 0}
+.bcard .bm{color:var(--muted);font-size:15px}
+.bcard .bsig{font-family:"DM Serif Display",Georgia,serif;font-size:20px;text-align:right;margin-top:14px}
+.bcard .go{margin-top:18px}
+</style>
 <div class="jo" id="jo" hidden role="dialog" aria-modal="true" aria-labelledby="jtitle">
   <h2 class="sr" id="jtitle">Le couloir des sollicitations</h2>
   <canvas id="jcv" aria-label="Le couloir : déplace la randonneuse à gauche et à droite"></canvas>
@@ -846,7 +868,19 @@ const JOKES=[
 "« C'est le dernier lacet avant le col. » Phrase la plus fausse jamais prononcée en montagne.",
 "J'ai voulu prendre un raccourci en montagne. Je suis rentré mardi.",
 "Mon sac de rando pèse douze kilos. Dont onze kilos de « au cas où ».",
-"En montagne, « c'est à vingt minutes » est une unité de mesure qui va de quarante minutes à trois heures."
+"En montagne, « c'est à vingt minutes » est une unité de mesure qui va de quarante minutes à trois heures.",
+["Pourquoi les sapins évitent-ils les réunions ?","Ils ont peur de se faire enguirlander."],
+["Quel est le point commun entre le yéti et une réunion qui finit à l'heure ?","Tout le monde en parle, personne n'en a jamais vu."],
+["Pourquoi les randonneurs détestent-ils les réunions ?","Beaucoup de points de vue, jamais de panorama."],
+["Comment reconnaît-on une randonneuse en réunion ?","Au bout d'une heure, elle demande combien de dénivelé il reste."],
+["Comment appelle-t-on un yéti qui part en trek ?","Un yéti-nérant."],
+["Que répond le Père Noël quand on lui demande s'il a deux minutes, le 24 décembre ?","Ho. Ho. Non."],
+"J'ai mis mon statut sur « Absente ». Trois personnes m'ont écrit pour vérifier si j'étais là.",
+"Une avalanche, c'est juste une série de petites questions qui se sont mises d'accord pour arriver en même temps.",
+"« On fait un point rapide ? » Fondée en 2019, cette réunion n'a jamais été dissoute.",
+"« Je te fais un mail récap » est la version professionnelle du « on s'appelle » à la fin d'un dîner.",
+"Les crampons et les « bien cordialement » servent à la même chose : ne pas glisser quand c'est tendu.",
+"Un bouquetin grimpe une paroi verticale sans corde. Mais demande-lui de remplir une note de frais, tu verras qu'il a ses limites."
 ];
 const CIT=[
 ["Il faut se prêter à autrui et ne se donner qu'à soi-même.","Michel de Montaigne, Les Essais"],
@@ -1665,6 +1699,16 @@ addEventListener('resize',()=>{if(J){jSize();if(J.phase==='end')jDraw()}});
 document.addEventListener('visibilitychange',()=>{if(!J)return;J.paused=document.hidden;J.last=performance.now()});
 addEventListener('blur',()=>{if(J){J.keys={}}});
 
+
+/* ---------- Bienvenue : une seule fois, à la première visite ---------- */
+{
+const bv=$('#bienv');
+function bClose(){if(bv.hidden)return;bv.hidden=true;setInert(false);store.set('refuge-bienvenue',new Date().toISOString().slice(0,10))}
+if(!store.get('refuge-bienvenue')&&!navigator.webdriver&&!/^#jour-/.test(location.hash)){setInert(true);bv.hidden=false;setTimeout(()=>$('#bgo').focus({focusVisible:false}),60)}
+$('#bgo').addEventListener('click',bClose);
+bv.addEventListener('click',e=>{if(e.target===bv)bClose()});
+document.addEventListener('keydown',e=>{if(bv.hidden)return;if(e.key==='Escape'){e.preventDefault();bClose()}else if(e.key==='Tab'){e.preventDefault();$('#bgo').focus()}});
+}
 /* ---------- Le paysage se laisse toucher ---------- */
 {
 const scn=$('#scene'),svg=scn.querySelector('svg'),sb=document.createElement('p');sb.className='sbub';scn.appendChild(sb);

@@ -6,7 +6,7 @@
 ICI=$(cd "$(dirname "$0")" && pwd)
 JOURNAL="$ICI/captures/journaux"
 mkdir -p "$JOURNAL"
-TESTS="fit jump teaser sound knife2 mod3 feat decorfit jeu bonus"
+TESTS="fit jump teaser sound knife2 mod3 feat decorfit jeu bonus bienvenue"
 ECHECS=""
 
 for t in $TESTS; do
