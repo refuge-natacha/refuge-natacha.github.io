@@ -26,6 +26,7 @@ Petit site offert à Natacha (ma manager) pour un Secret Santa : une page pour s
 ## Ce que contient la page
 
 - **Décor du jour** : généré à partir de la date (PRNG mulberry32 sur un hash de la date) ; palettes selon la saison, vraie phase de lune, neige et brume aléatoires, givre et neige forcés les 24-25 décembre. Mode nuit.
+- **Le paysage se laisse toucher** : drapeau (zone invisible `.fhit` agrandie pour le doigt), soleil ou lune, refuge (fumée), chamois et, la nuit, le ciel (étoile filante) répondent au clic par une bulle (`.sbub`, banque `EGG`). Un des « mots » donne l'indice. `.top` et `.state` laissent passer les clics (`pointer-events:none`, sauf leurs boutons).
 - **Sommet du jour** (panneau jaune) et **carnet** de tampons des sommets visités.
 - **Le mot du refuge** : onglets Mot / Blague / Citation (banques `MSG`, `CTX`, `JOKES`, `CIT`).
 - **Pauses** : respiration, 3 min, 5 min ; sons synthétisés en Web Audio (vent, ruisseau, feu, cloche…) ; panneau plein écran « Natacha est au refuge ».
@@ -57,6 +58,7 @@ python3 outils/tests/mod3.py      # étirements enchaînés + cri de la vallée
 python3 outils/tests/feat.py      # panneau, carnet, sommet du jour
 python3 outils/tests/decorfit.py  # décor stable sur de nombreuses dates
 python3 outils/tests/jeu.py       # mini-jeu : ouverture, déplacement, fin, record, Échap, focus
+python3 outils/tests/bonus.py     # surprises du paysage : bulles, fumée, étoile filante
 ```
 
 Chaque script doit finir par `errors []` (aucune erreur JavaScript). `hero.py`, `figs.py` et `echo2.py` produisent surtout des captures à regarder.

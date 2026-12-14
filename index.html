@@ -68,6 +68,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .top p{margin:6px 0 0;font-size:17px;font-weight:500}
 .fade{position:absolute;left:0;right:0;bottom:0;height:58%;pointer-events:none;background:linear-gradient(to bottom,transparent,light-dark(var(--c4),#0b0920) 52%)}
 .mid{flex:1;min-height:8px}
+.top{pointer-events:none}.top>*{pointer-events:auto}
+#flag,#sun,#cabin,#chamois{cursor:pointer}
+.flag .fhit{fill:transparent}
+.state{pointer-events:none}.state button{pointer-events:auto}
+#flag path,#sundisc,#chamois>g{transform-box:fill-box;transform-origin:left center}
+#sundisc{transform-origin:center}#chamois>g{transform-origin:center bottom}
+#flag.wave path{animation:wave .9s ease-in-out 2}
+@keyframes wave{0%,100%{transform:none}25%{transform:scaleX(.7) skewY(9deg)}50%{transform:scaleX(1.1) skewY(-7deg)}75%{transform:scaleX(.85) skewY(5deg)}}
+#sun.poke #sundisc{animation:poke .6s ease-out}
+@keyframes poke{40%{transform:scale(1.14)}}
+#chamois.hop>g{animation:hop .7s ease-out}
+@keyframes hop{40%{transform:translateY(-16px)}}
+.puff{fill:light-dark(#ffffff,#cfc6ea);opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 2.4s ease-out forwards}
+@keyframes puff{0%{opacity:.85;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(9px,-38px) scale(1.7)}}
+.shoot{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:70 300;stroke-dashoffset:70;animation:shoot 1s ease-out forwards}
+@keyframes shoot{to{stroke-dashoffset:-230}}
+.sbub{position:absolute;z-index:3;margin:0;width:max-content;max-width:min(260px,70vw);background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:15px;font-weight:600;line-height:1.3;opacity:0;transform:translate(-50%,calc(-100% - 4px)) scale(.92);transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 6px 20px rgba(20,10,40,.18)}
+.sbub.on{opacity:1;transform:translate(-50%,calc(-100% - 10px)) scale(1)}
 .motcard{position:relative;width:auto;height:250px;display:flex;flex-direction:column;background:color-mix(in srgb,var(--panel) 96%,transparent);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 18px 16px;box-shadow:0 10px 30px rgba(30,20,60,.14)}
 .motcard{transition:opacity .5s ease,visibility .5s}
 .scene.running .motcard{opacity:0;visibility:hidden}
@@ -148,7 +166,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <path class="bird" d="M880 128 q6 -6 12 0 q6 -6 12 0"/>
     <path class="m1" id="m1" d="M0 300 L90 262 L170 284 L260 236 L350 270 L440 222 L530 262 L610 240 L700 258 L800 206 L890 252 L990 226 L1090 262 L1200 232 V600 H0Z"/>
     <path class="snow" id="m1snow" d="M0 0Z"/>
-    <g id="flag" class="flag" transform="translate(-50 -50)"><rect x="-1.2" y="-26" width="2.4" height="26"/><path d="M1.2 -26 L18 -20 L1.2 -14Z"/></g>
+    <g id="flag" class="flag" transform="translate(-50 -50)"><circle class="fhit" cx="8" cy="-16" r="24"/><rect x="-1.2" y="-26" width="2.4" height="26"/><path d="M1.2 -26 L18 -20 L1.2 -14Z"/></g>
     <path class="m2" id="m2" d="M0 340 L110 296 L200 330 L300 280 L390 318 L480 272 L570 326 L660 300 L750 336 L850 286 L940 322 L1040 292 L1130 328 L1200 300 V600 H0Z"/>
     <g id="mist"></g>
     <path class="m3" id="m3" d="M0 400 L140 364 L270 392 L410 340 L540 378 L680 270 L760 196 L840 262 L920 318 L1020 360 L1110 344 L1200 372 V600 H0Z"/>
@@ -156,7 +174,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <path class="snow" id="m3snow" d="M760 196 L801 230 L786 228 L773 243 L758 226 L743 239 L731 223Z"/>
     <g id="chamois"></g>
     <path class="m4" d="M0 452 C140 420 280 430 400 456 C540 486 690 428 850 436 C990 444 1100 418 1200 426 V600 H0Z"/>
-    <g transform="translate(312 404) scale(1.4)">
+    <g id="cabin" transform="translate(312 404) scale(1.4)">
+      <g id="smoke"></g>
       <rect class="cabin" x="0" y="10" width="34" height="26"/>
       <rect class="roof" x="25" y="-3" width="5" height="10"/>
       <path class="roof" d="M-5 13 L17 -5 L39 13Z"/>
@@ -758,7 +777,8 @@ const MSG=[
 "Il paraît qu'on travaille mieux après une pause. On n'a pas vérifié, on était en pause.",
 "Personne n'a jamais été promu pour avoir sauté son déjeuner.",
 "Range une chose sur ton bureau. Une seule. Voilà, c'est le ménage de printemps.",
-"Ce refuge n'a pas de bouton « répondre à tous ». C'est voulu."
+"Ce refuge n'a pas de bouton « répondre à tous ». C'est voulu.",
+"Ce paysage n'est pas qu'un fond d'écran. Essaie le drapeau, pour voir."
 ];
 const CTX={
 weekend:["On est le week-end. Qu'est-ce que tu fais là ? File marcher.","Samedi ou dimanche, le refuge est ouvert, mais le bureau est fermé. Profite."],
@@ -1644,6 +1664,40 @@ jcv.addEventListener('pointermove',e=>{if(!J)return;if(jDown||e.pointerType==='m
 addEventListener('resize',()=>{if(J){jSize();if(J.phase==='end')jDraw()}});
 document.addEventListener('visibilitychange',()=>{if(!J)return;J.paused=document.hidden;J.last=performance.now()});
 addEventListener('blur',()=>{if(J){J.keys={}}});
+
+/* ---------- Le paysage se laisse toucher ---------- */
+{
+const scn=$('#scene'),svg=scn.querySelector('svg'),sb=document.createElement('p');sb.className='sbub';scn.appendChild(sb);
+let sbT=0;const seen={};
+const pick=(k,a)=>{if(seen[k]==null)seen[k]=Math.floor(Math.random()*a.length);return a[seen[k]++%a.length]};
+function say(txt,el,cx,cy){
+  const s=scn.getBoundingClientRect();let x,y;
+  if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2-s.left;y=r.top-s.top}else{x=cx-s.left;y=cy-s.top-8}
+  const half=Math.min(130,s.width*.36);x=Math.max(half+8,Math.min(s.width-half-8,x));
+  sb.textContent=fr(txt);y=Math.max(sb.offsetHeight+18,y);sb.style.left=x+'px';sb.style.top=y+'px';sb.classList.remove('on');void sb.offsetWidth;sb.classList.add('on');
+  clearTimeout(sbT);sbT=setTimeout(()=>sb.classList.remove('on'),3800);
+}
+function replay(el,c){el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)}
+const EGG={
+  flag:["Drapeau planté. Aucun compte rendu à rédiger.","Sommet atteint en zéro réunion. Record de la maison.","Il flotte. Comme ton attention après 16 h.","Ce drapeau ne représente aucun pays. Juste ta pause.","Tu peux le secouer plus fort, il ne fera pas remonter l'info."],
+  sun:["Le soleil se lève tous les jours sans valider de planning.","Il brille sans avoir envoyé un seul mail. Inspirant.","Lui ne fait pas d'heures sup. À 17 h, il commence à partir."],
+  moon:["La lune bosse de nuit depuis quatre milliards d'années. Elle ne l'a jamais mis dans son statut Teams.","Elle n'a jamais répondu à un message après 22 h. Prends exemple.","Pleine ou pas, elle ne se justifie jamais."],
+  cabin:["Il reste de la soupe. Et une place près du feu.","Le gardien dit que tu peux poser ton sac.","Pas de wifi. Le gardien appelle ça « une fonctionnalité »."],
+  chamois:["Le chamois fait semblant de ne pas t'avoir vue.","Il a sauté. Lui non plus ne veut pas de réunion."],
+  star:["Une étoile filante. Vœu suggéré : une semaine sans « petit point ».","Vœu suggéré : que la réunion de 17 h soit annulée.","Vœu suggéré : une boîte mail qui se vide toute seule.","Celle-là, elle est pour toi. Les marmottes ont vérifié."]
+};
+$('#flag').addEventListener('click',()=>{replay($('#flag'),'wave');say(pick('flag',EGG.flag),$('#flag'))});
+$('#sun').addEventListener('click',()=>{const n=effective()==='dark';replay($('#sun'),'poke');say(pick(n?'moon':'sun',n?EGG.moon:EGG.sun),$('#sundisc'))});
+$('#cabin').addEventListener('click',()=>{$('#smoke').innerHTML=[0,1,2].map(i=>`<circle class="puff" cx="27.5" cy="-6" r="4" style="animation-delay:${i*.4}s"/>`).join('');say(pick('cabin',EGG.cabin),$('#cabin'))});
+$('#chamois').addEventListener('click',()=>{replay($('#chamois'),'hop');say(pick('chamois',EGG.chamois),$('#chamois'))});
+svg.addEventListener('click',e=>{
+  const t=e.target;if(effective()!=='dark'||!(t.id==='lift'||t.closest('#stars,#clouds')))return;
+  const m=svg.getScreenCTM();if(!m)return;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(m.inverse());
+  const l=document.createElementNS('http://www.w3.org/2000/svg','path');l.setAttribute('class','shoot');l.setAttribute('d',`M${(p.x-110).toFixed(0)} ${(p.y-45).toFixed(0)} l220 90`);
+  $('#stars').appendChild(l);setTimeout(()=>l.remove(),1300);say(pick('star',EGG.star),null,e.clientX,e.clientY);
+});
+}
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sf.hidden){e.preventDefault();closeStretch()}else if(e.key==='Tab'&&!sf.hidden){const f=[...sf.querySelectorAll('button')].filter(b=>!b.hidden);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 
 }
