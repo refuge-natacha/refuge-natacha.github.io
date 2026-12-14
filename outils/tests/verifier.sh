@@ -6,8 +6,13 @@
 ICI=$(cd "$(dirname "$0")" && pwd)
 JOURNAL="$ICI/captures/journaux"
 mkdir -p "$JOURNAL"
-TESTS="fit jump teaser sound knife2 mod3 feat decorfit jeu bonus bienvenue"
+TESTS="fit jump teaser sound cairn mod3 feat decorfit jeu bonus bienvenue"
 ECHECS=""
+
+# Tout le JavaScript principal partage un même bloc : deux fonctions du même nom
+# s'écrasent sans prévenir (c'est déjà arrivé avec place()).
+DOUBLONS=$(grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" "$ICI/../../index.html" | sort | uniq -d | tr '\n' ' ')
+if [ -n "$DOUBLONS" ]; then echo "doublons   ÉCHEC : $DOUBLONS"; ECHECS="$ECHECS doublons"; else echo "doublons   ok"; fi
 
 for t in $TESTS; do
   [ -f "$ICI/$t.py" ] || continue

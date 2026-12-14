@@ -31,12 +31,12 @@ Petit site offert à Natacha (ma manager) pour un Secret Santa : une page pour s
 - **Sommet du jour** (panneau jaune) et **carnet** de tampons des sommets visités.
 - **Le mot du refuge** : onglets Mot / Blague / Citation (banques `MSG`, `CTX`, `JOKES`, `CIT`).
 - **Pauses** : respiration, 3 min, 5 min ; sons synthétisés en Web Audio (vent, ruisseau, feu, cloche…) ; panneau plein écran « Natacha est au refuge ».
-- **Couteau suisse** : 6 lames = les casquettes du jour (modifiables), on les replie une à une ; la dernière lance la pause ; récap « tire-bouchon » le soir.
+- **Le cairn du jour** (remplace le couteau suisse le 15/12/2026) : 6 cailloux = les casquettes du jour (modifiables, suggestions tirées de `CAPS`). Ils sont en tas branlant (« ta journée ») ; un clic lance le caillou sur le cairn (« toc »), ceux du dessus retombent. Cairn complet : une marmotte sort, la pause démarre. Récap le soir, compteur mensuel de cailloux. Deux dispositions : côte à côte, ou tas sur un rebord et cairn en bas (≤ 560 px). Les cailloux du tas tremblent en continu : dans les tests, cliquer avec `force=True`.
 - **Le cri de la vallée** : on écrit ce qui agace, l'écho le déforme, une marmotte commente ; version « envoyable sur Teams » ; compteur mensuel.
 - **Le couloir des sollicitations** : mini-jeu de 30 s (canvas). La randonneuse esquive des « T'as 2 min ? » qui tombent, attrape cafés et chocolats (+150 / +100 m), une marmotte la protège 5 s. Chaque touche lui fait dire « Oui, bien sûr ! » (−100 m). Altitude finale comparée au Sommet du jour, record gardé. Commandes : flèches, Q/D, souris ou doigt. `window.__JEU_S` raccourcit la partie (tests).
 - **Étirements** : 3 par jour, guidés en plein écran avec bips (chaque étirement dure 30 ou 40 s, en multiples ronds).
 
-Données locales (`localStorage`) : `refuge-ciel`, `refuge-son`, `refuge-vol`, `refuge-kind`, `refuge-deck-*`, `refuge-cimes`, `refuge-couteau`, `refuge-echo`, `refuge-jeu`, `refuge-bienvenue`.
+Données locales (`localStorage`) : `refuge-ciel`, `refuge-son`, `refuge-vol`, `refuge-kind`, `refuge-deck-*`, `refuge-cimes`, `refuge-cairn`, `refuge-echo`, `refuge-jeu`, `refuge-bienvenue`.
 
 ## Tests
 
@@ -47,14 +47,14 @@ pip install playwright pillow && python3 -m playwright install chromium
 sh outils/tests/verifier.sh       # lance tout ; doit finir par « TOUT EST OK » (~3 min)
 ```
 
-Le détail de chaque test est écrit dans `outils/tests/captures/journaux/`. Les scripts doivent rester compatibles avec le Python 3.9 du Mac (pas de `\` dans les `{…}` d'une f-string). Les tests un par un :
+Tout le JavaScript principal partage un même bloc : **chaque nom de fonction doit être unique** (deux `function place()` s'écrasent sans erreur ; `verifier.sh` le contrôle). Le détail de chaque test est écrit dans `outils/tests/captures/journaux/`. Les scripts doivent rester compatibles avec le Python 3.9 du Mac (pas de `\` dans les `{…}` d'une f-string). Les tests un par un :
 
 ```
 python3 outils/tests/fit.py       # aucun texte qui déborde, sur 4 tailles d'écran
 python3 outils/tests/jump.py      # rien ne saute, le bouton de pause tient dans le 1er écran
 python3 outils/tests/teaser.py    # carte repliée sur mobile, feuille, Échap, focus
 python3 outils/tests/sound.py     # choix du son (ordinateur et téléphone), mémorisation
-python3 outils/tests/knife2.py    # couteau suisse complet
+python3 outils/tests/cairn.py     # cairn complet : tas, cairn, pause, récap, clavier, téléphone
 python3 outils/tests/mod3.py      # étirements enchaînés + cri de la vallée
 python3 outils/tests/feat.py      # panneau, carnet, sommet du jour
 python3 outils/tests/decorfit.py  # décor stable sur de nombreuses dates

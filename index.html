@@ -218,7 +218,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <div class="mid"></div>
   <div class="state idle" aria-live="polite">
     <p id="big">Une pause ?</p>
-    <p id="sub"><button class="sublink" id="tocut" type="button">Avant, range tes casquettes du jour ↓</button></p>
+    <p id="sub"><button class="sublink" id="tocut" type="button">Avant, pose tes casquettes du jour ↓</button></p>
     <div class="bar"><i id="prog"></i></div>
   </div>
   <div class="dock">
@@ -357,29 +357,42 @@ window.__decor={key,preview,name:pal.n,moon,mist,snow};
 <main>
 
 <style>
-.knife h2{font-size:clamp(30px,3.6vw,40px)}
-.kgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:center;margin-top:8px}
-@media(max-width:760px){.kgrid{grid-template-columns:minmax(0,1fr)}}
-.kfig svg{width:100%;height:auto;display:block;overflow:visible}
-.blade .steel{fill:url(#steel);stroke:#8a93a6;stroke-width:1.2}
-.blade text{fill:#2a2145;font:600 12.5px Figtree,system-ui,sans-serif;pointer-events:none}
-.blade .hit{fill:none;stroke:transparent;stroke-width:38;stroke-linecap:round;pointer-events:stroke;cursor:pointer}
-.blade.closed .hit{pointer-events:none}
-.blade:focus{outline:none}.blade:focus-visible .steel{stroke:var(--accent);stroke-width:3}
-.khandle .body{fill:#d32f22}.khandle .shine{fill:#fff;opacity:.16}.khandle .cross{fill:#fff}.khandle .rivet{fill:#c7ccd6}
-.shake{animation:kshake .22s ease}
-@keyframes kshake{25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,0)}}
-.clac{fill:var(--accent);font:700 20px "DM Serif Display",Georgia,serif;opacity:0;transition:opacity .2s;pointer-events:none}
-.clac.on{opacity:1}
-.kside h3{font-size:clamp(24px,2.4vw,30px)}
-#kcount{color:var(--muted);margin:10px 0 0}
-#kmsg,#kmsg2{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:14px 0 0}
-#kmsg2{font-size:clamp(18px,1.9vw,22px);color:var(--muted)}
+.cairn h2{font-size:clamp(30px,3.6vw,40px)}
+.cagrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:center;margin-top:8px}
+@media(max-width:760px){.cagrid{grid-template-columns:minmax(0,1fr)}}
+.cafig svg{width:100%;height:auto;max-height:78vh;display:block;margin-inline:auto;overflow:visible;user-select:none;-webkit-user-select:none}
+#cairnsvg.w .casc.n,#cairnsvg.n .casc.w{display:none}
+.cground{fill:light-dark(var(--c1),#2b2550)}
+.cledge{fill:light-dark(var(--c2),#3a3264)}
+.cpeb{fill:light-dark(#bdb5cc,#4b4470)}
+.ctrail{fill:none;stroke:light-dark(var(--c2),#3a3264);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+.crock{fill:light-dark(#a9a1bc,#4b4470);stroke:light-dark(#7d7592,#2a2448);stroke-width:1.5}
+.clab{font:600 12px Figtree,system-ui,sans-serif;fill:var(--muted);text-anchor:middle;letter-spacing:.02em}
+.stone path{stroke:light-dark(#7d7592,#2a2448);stroke-width:1.5}
+.stone text{font:600 15px Figtree,system-ui,sans-serif;fill:light-dark(#2a2145,#f3eefe);pointer-events:none}
+.stone.s0 path{fill:light-dark(#d3ccdf,#5d5680)}.stone.s1 path{fill:light-dark(#c2bbd0,#544d76)}.stone.s2 path{fill:light-dark(#dbd4e5,#655e88)}
+.stone.s3 path{fill:light-dark(#c9c1d3,#4f4871)}.stone.s4 path{fill:light-dark(#bbb4ca,#5a5380)}.stone.s5 path{fill:light-dark(#d6cfdc,#615a84)}
+.stone .in{transform-box:fill-box;transform-origin:50% 100%;transition:translate .15s ease;filter:drop-shadow(0 4px 0 light-dark(#a29ab6,#221d40))}
+.stone.pile{cursor:pointer}
+.stone.pile .in{animation:jig 3.2s ease-in-out infinite}
+@keyframes jig{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+.stone.pile:hover .in{translate:0 -5px}
+.stone:focus{outline:none}.stone.pile:focus-visible path{stroke:var(--accent);stroke-width:3.5}
+.stone.land .in{animation:land .38s ease-out}
+@keyframes land{30%{transform:scale(1.05,.86)}70%{transform:scale(.98,1.04)}}
+#camarm{opacity:0;transition:opacity .3s}
+#camarm .mb{transform:translateY(14px);transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+#camarm.up{opacity:1}#camarm.up .mb{transform:none}
+#camarm .fur{fill:light-dark(#a8794f,#8e6644)}#camarm .belly{fill:light-dark(#dcb68e,#b8916a)}#camarm .ey{fill:#2a2145}#camarm .th{fill:#fff}
+.caside h3{font-size:clamp(24px,2.4vw,30px)}
+#cacount{color:var(--muted);margin:10px 0 0}
+#camsg,#camsg2{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:14px 0 0}
+#camsg:empty{display:none}
+#camsg2{font-size:clamp(18px,1.9vw,22px);color:var(--muted)}
+#camonth{margin:12px 0 0;color:var(--muted);font-size:15px}#camonth:empty{display:none}
 .kbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.kbtns .go{width:auto;margin:0;padding:0 22px;min-height:48px;font-size:16px}
 .kbtns .ghost{margin:0}
-.kbtns [hidden]{display:none}
-.keditor[hidden],.krecap[hidden]{display:none}
+.kbtns [hidden],.keditor[hidden],.krecap[hidden],#camsg2[hidden]{display:none}
 .khint{color:var(--muted);font-size:14px;margin:16px 0 0}
 .kinputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .kinputs input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
@@ -387,12 +400,6 @@ window.__decor={key,preview,name:pal.n,moon,mist,snow};
 .krecap{margin:12px 0 0;font-size:16px;line-height:1.45}
 @media(max-width:420px){.kinputs{grid-template-columns:minmax(0,1fr)}}
 .sublink{background:none;border:0;padding:0;color:#fff;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.55)}
-.kfig svg{user-select:none;-webkit-user-select:none}
-.kchips{display:none;flex-wrap:wrap;gap:8px;margin-top:14px}
-.kchips button{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 14px;min-height:44px;font-weight:600}
-.kchips button[disabled]{text-decoration:line-through;color:var(--muted);opacity:.7}
-@media(max-width:860px){.kchips{display:flex}.blade .hit{stroke-width:56}}
-@media(max-width:520px){.blade text{display:none}}
 .sign{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:linear-gradient(light-dark(var(--sk3),#0e0d26),light-dark(var(--sk2),#2a2350) 55%,light-dark(var(--sk1),#4a3566));overflow:hidden}
 .sign[hidden],.carnet[hidden]{display:none}
 .sign>svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:45%}
@@ -420,40 +427,48 @@ window.__decor={key,preview,name:pal.n,moon,mist,snow};
 @keyframes thump{0%{transform:scale(1.5) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-3deg)}}
 .chint{color:var(--muted);font-size:14px;margin:18px 0 0}
 </style>
-<section class="band knife">
+<section class="band cairn">
   <div class="wrap">
-    <h2>Range le couteau suisse</h2>
-    <p class="lede">Écris ce qui t'occupe aujourd'hui, ou garde les suggestions, puis referme les lames une par une. Quand tout est rangé, ta pause démarre.</p>
-    <div class="kgrid">
-      <div class="kfig">
-        <svg id="knife" viewBox="0 40 480 250" aria-label="Couteau suisse, lames à refermer">
-          <defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".55" stop-color="#cfd5df"/><stop offset="1" stop-color="#aab3c2"/></linearGradient></defs>
-          <g id="blades"></g>
-          <g id="cork" transform="rotate(90 240 214)"><path d="M240 214 V196 q10 -4 0 -9 q-10 -4 0 -9 q10 -4 0 -9 q-10 -4 0 -9 q10 -4 0 -9 l0 -10" fill="none" stroke="#aab3c2" stroke-width="4.5" stroke-linecap="round"/></g>
-          <g class="khandle" id="khandle">
-            <rect class="body" x="132" y="200" width="216" height="56" rx="28"/>
-            <rect class="shine" x="150" y="206" width="180" height="10" rx="5"/>
-            <circle class="rivet" cx="165" cy="228" r="5"/><circle class="rivet" cx="315" cy="228" r="5"/>
-            <rect class="cross" x="234" y="214" width="12" height="28" rx="2"/><rect class="cross" x="226" y="222" width="28" height="12" rx="2"/>
+    <h2>Le cairn du jour</h2>
+    <p class="lede">En montagne, on pose un caillou sur le cairn en passant, et on repart plus léger. Ici, chaque caillou est une casquette du jour : écris les tiennes ou garde les suggestions, puis pose-les une par une. Quand le cairn tient debout, ta pause démarre.</p>
+    <div class="cagrid">
+      <div class="cafig">
+        <svg id="cairnsvg" class="w" viewBox="0 0 560 330" role="group" aria-label="Le tas de cailloux de ta journée et le cairn">
+          <g class="casc w">
+            <path class="cground" d="M0 312 C110 300 210 318 300 312 C400 305 480 318 560 309 V330 H0Z"/>
+            <ellipse class="cpeb" cx="34" cy="316" rx="9" ry="4"/><ellipse class="cpeb" cx="268" cy="318" rx="6" ry="3"/><ellipse class="cpeb" cx="540" cy="316" rx="8" ry="3.5"/>
+            <text class="clab" x="150" y="326">ta journée</text><text class="clab" x="410" y="327">le cairn</text>
           </g>
-          <text class="clac" id="clac" x="0" y="0">clac !</text>
+          <g class="casc n">
+            <path class="cledge" d="M0 282 H320 V292 L300 300 L270 294 L240 304 L200 296 L160 306 L120 296 L80 304 L40 294 L0 300Z"/>
+            <path class="ctrail" d="M262 312 C300 350 290 392 226 420 S120 470 150 512 S236 548 254 566"/><path class="cground" d="M0 582 C100 574 220 588 320 578 V600 H0Z"/>
+            <text class="clab" x="160" y="322">ta journée</text><text class="clab" x="160" y="597">le cairn</text>
+          </g>
+          <g id="casocle"><path class="crock" d="M-114 10 Q-120 -5 -98 -10 H96 Q120 -8 113 10Z"/><rect x="66" y="-4" width="26" height="4" fill="#fff"/><rect x="66" y="0" width="26" height="4" fill="#d6332a"/></g>
+          <g id="camarm" aria-hidden="true"><g class="mb">
+            <ellipse class="fur" cx="0" cy="-17" rx="13" ry="17"/><ellipse class="belly" cx="0" cy="-14" rx="7.5" ry="10"/>
+            <circle class="fur" cx="-8" cy="-46" r="3.6"/><circle class="fur" cx="8" cy="-46" r="3.6"/><circle class="fur" cx="0" cy="-38" r="11"/>
+            <circle class="ey" cx="-4" cy="-40" r="1.8"/><circle class="ey" cx="4" cy="-40" r="1.8"/><circle class="ey" cx="0" cy="-34.5" r="1.6"/><rect class="th" x="-1.5" y="-33" width="3" height="4" rx="1"/>
+            <ellipse class="fur" cx="-8" cy="-24" rx="3" ry="4.2"/><ellipse class="fur" cx="8" cy="-24" rx="3" ry="4.2"/>
+          </g></g>
+          <g id="castones"></g>
         </svg>
       </div>
-      <div class="kside">
-        <h3 id="ktitle">6 casquettes sorties</h3>
-        <p id="kcount">Clique sur une lame pour la refermer.</p>
-        <div class="kchips" id="kchips"></div>
-        <p id="kmsg" aria-live="polite"></p>
-        <p id="kmsg2" hidden></p>
-        <p id="krecap" class="krecap" hidden></p>
+      <div class="caside">
+        <h3 id="catitle">6 cailloux dans le tas</h3>
+        <p id="cacount" aria-live="polite"></p>
+        <p id="camsg" aria-live="polite"></p>
+        <p id="camsg2" hidden></p>
+        <p id="carecap" class="krecap" hidden></p>
+        <p id="camonth"></p>
         <div class="kbtns">
-          <button class="ghost" id="kedit" type="button" aria-expanded="false" aria-controls="keditor">Écrire mes vraies casquettes</button>
-          <button class="ghost" id="krecapbtn" type="button" hidden>Ce que tu as rangé aujourd'hui</button>
-          <button class="ghost" id="kreset" type="button" hidden>Ressortir les lames</button>
+          <button class="ghost" id="caedit" type="button" aria-expanded="false" aria-controls="caeditor">Écrire mes vraies casquettes</button>
+          <button class="ghost" id="carecapbtn" type="button" hidden>Ce que tu as posé aujourd'hui</button>
+          <button class="ghost" id="careset" type="button" hidden>Défaire le cairn</button>
         </div>
-        <div class="keditor" id="keditor" hidden>
+        <div class="keditor" id="caeditor" hidden>
           <p class="khint">Ce qui t'occupe aujourd'hui, en deux mots. Laisse vide pour garder la suggestion.</p>
-          <div class="kinputs" id="kinputs"></div>
+          <div class="kinputs" id="cainputs"></div>
         </div>
       </div>
     </div>
@@ -691,7 +706,7 @@ footer p{margin:0}
     <p class="bk">Refuge · ouvert toute l'année</p>
     <h2 id="btitle">Tu as trouvé le refuge.</h2>
     <p>La montagne que tu viens de scanner mène ici. C'est ouvert tout le temps, sans réservation, et personne ne viendra te demander si tu as deux minutes.</p>
-    <p class="bm">Le décor change chaque jour. Il y a une pause guidée, des blagues pas toujours fines, un couteau suisse à replier et un couloir où les sollicitations tombent du ciel. Le paysage, lui, réagit quand on le touche.</p>
+    <p class="bm">Le décor change chaque jour. Il y a une pause guidée, des blagues pas toujours fines, un cairn à monter avec tes casquettes du jour et un couloir où les sollicitations tombent du ciel. Le paysage, lui, réagit quand on le touche.</p>
     <p class="bsig">Ton Secret Santa</p>
     <button class="go" id="bgo" type="button">Entrer</button>
   </div>
@@ -1242,100 +1257,141 @@ $('#post').addEventListener('click',openCarnet);
 $('#cclose').addEventListener('click',closeCarnet);
 carnet.addEventListener('click',e=>{if(e.target===carnet)closeCarnet()});
 
-/* ---------- couteau suisse ---------- */
+/* ---------- le cairn du jour ---------- */
 const CAPS=['Pompière','Support Excel',"Psy d'équipe","GPS de l'open space",'Traductrice dev','Agence de voyages','Hotline imprimante','Médiatrice','Calendrier humain','Dépanneuse','Wikipédia interne','Diplomate','Pare-feu humain','Démineuse','Négociatrice','Standardiste','Bureau des plaintes','Reine des pots',"Correctrice d'ortho",'Taxi de dossiers','Gestion de crise','Boussole officielle','Coach du lundi','Archiviste','Bêta-testeuse',"Cellule d'urgence",'Garde du planning','Experte « ça bugue »','Pilote de réunions','Formatrice express'];
 const kr=mulberry(hash(dk+'|couteau')),pool=CAPS.slice(),sugg=[];
 for(let i=0;i<6;i++)sugg.push(pool.splice(Math.floor(kr()*pool.length),1)[0]);
-let KS=null;try{KS=JSON.parse(store.get('refuge-couteau'))}catch(e){KS=null}
-if(!KS||KS.d!==dk||!Array.isArray(KS.c)||KS.c.length!==6)KS={d:dk,l:['','','','','',''],c:[false,false,false,false,false,false],log:[]};
-if(!Array.isArray(KS.l)||KS.l.length!==6)KS.l=['','','','','',''];
-if(!Array.isArray(KS.log))KS.log=[];
-const saveK=()=>{if(!DEC.preview)store.set('refuge-couteau',JSON.stringify(KS))};
-const lab=i=>String(KS.l[i]||'').trim()||sugg[i];
-const touch=matchMedia('(hover:none)').matches,verb=touch?'Touche une lame':'Clique sur une lame';
-const BL=[[165,-152,0,168,0],[165,-124,0,170,1],[165,-98,0,160,2],[315,-28,-180,168,0],[315,-56,-180,166,2],[315,-82,-180,160,1]];
-function bladePath(L,k){
-  if(k===1){let d=`M-6 -9 H${L-8} L${L} 0 L${L-8} 9`;for(let x=L-8;x>14;x-=9)d+=` L${x-4} 13 L${x-9} 9`;return d+' H-6 Z'}
-  if(k===2)return `M-6 -8 H${L-6} L${L} -3 V3 L${L-6} 8 H-6 Z`;
-  return `M-6 -10 H${L-34} Q${L-6} -10 ${L} -1 L${L-22} 10 H-6 Z`;
-}
-const bladesG=$('#blades'),blades=[];
-bladesG.innerHTML=BL.map(([px,o,c,L,k],i)=>{const flip=o<-90,cx=Math.round(L*0.6+6);return `<g class="blade" tabindex="0" role="button" data-i="${i}" transform="translate(${px} 228) rotate(${o})"><path class="steel" d="${bladePath(L,k)}"/><text x="${cx}" y="0" text-anchor="middle" dominant-baseline="central"${flip?` transform="rotate(180 ${cx} 0)"`:''}></text><path class="hit" d="M14 0 H${L}"/></g>`}).join('');
-bladesG.querySelectorAll('.blade').forEach((g,i)=>blades.push({g,px:BL[i][0],a:BL[i][1],open:BL[i][1],closed:BL[i][2],done:!!KS.c[i]}));
+const mk=dk.slice(0,7);
+let CS=null;try{CS=JSON.parse(store.get('refuge-cairn'))}catch(e){CS=null}
+if(!CS||typeof CS!=='object'||Array.isArray(CS))CS={};
+if(CS.d!==dk||!Array.isArray(CS.c)){CS.d=dk;CS.l=['','','','','',''];CS.c=[];CS.log=[]}
+if(!Array.isArray(CS.l)||CS.l.length!==6)CS.l=['','','','','',''];
+CS.c=CS.c.filter((x,i,a)=>Number.isInteger(x)&&x>=0&&x<6&&a.indexOf(x)===i);
+if(!Array.isArray(CS.log))CS.log=[];
+if(CS.m!==mk||typeof CS.n!=='number'){CS.m=mk;CS.n=0}
+const saveC=()=>{if(!DEC.preview)store.set('refuge-cairn',JSON.stringify(CS))};
+const lab=i=>String(CS.l[i]||'').trim()||sugg[i];
+const touch=matchMedia('(hover:none)').matches;
+const NS='http://www.w3.org/2000/svg';
+const caSvg=$('#cairnsvg'),caStones=$('#castones'),catitle=$('#catitle'),cacount=$('#cacount'),camsg=$('#camsg'),camsg2=$('#camsg2'),carecap=$('#carecap'),camonth=$('#camonth'),cainputs=$('#cainputs'),camarm=$('#camarm');
+const jr=mulberry(hash(dk+'|cairn')),JIT=Array.from({length:6},()=>({x:(jr()-.5)*26,r:(jr()-.5)*14,c:jr()*5,rr:(jr()-.5)*3}));
 const backOut=t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const bounceOut=t=>t<.72?(t/.72)*(t/.72):1-.16*Math.sin((t-.72)/.28*Math.PI);
+const easeIO=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function tween(dur,fn,done){if(still){fn(1);done&&done();return}const t0=performance.now();const step=n=>{const t=Math.min(1,(n-t0)/dur);fn(t);t<1?requestAnimationFrame(step):done&&done()};requestAnimationFrame(step)}
-function animBlade(b,to,dur,done){const tok=b.tok=(b.tok||0)+1,from=b.a;tween(dur,t=>{if(b.tok===tok)setBlade(b,from+(to-from)*backOut(t))},()=>{if(b.tok===tok&&done)done()})}
-function setBlade(b,a){b.a=a;b.g.setAttribute('transform',`translate(${b.px} 228) rotate(${a.toFixed(2)})`)}
-function clacSound(){if(!audio())return;const k=sound==='silence'?.3:1,t=ac.currentTime,b=ac.createBufferSource();b.buffer=noise('white');const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const e=ac.createGain();e.gain.setValueAtTime(0.5*k,t);e.gain.exponentialRampToValueAtTime(0.001,t+0.04);b.connect(hp);hp.connect(e);e.connect(master);b.start(t,0,0.05);const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=2100;g.gain.setValueAtTime(0.12*k,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.12);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.13)}
-const knifeEl=$('#knife'),clac=$('#clac'),khandle=$('#khandle'),ktitle=$('#ktitle'),kcount=$('#kcount'),kmsg=$('#kmsg'),kmsg2=$('#kmsg2'),krecap=$('#krecap'),cork=$('#cork'),kchips=$('#kchips'),kinputs=$('#kinputs');
-const left=()=>blades.filter(b=>!b.done).length;
-function status(){const n=left();ktitle.textContent=n?`${n} casquette${n>1?'s':''} encore sortie${n>1?'s':''}`:'Couteau rangé.'}
-function refreshLabels(){
-  blades.forEach((b,i)=>{b.g.querySelector('text').textContent=lab(i);b.g.setAttribute('aria-label','Refermer la lame '+lab(i))});
-  kchips.querySelectorAll('button').forEach((x,i)=>{x.textContent=lab(i)});
-}
 const durTxt=()=>mode==='breath'?'une minute':mode==='3'?'trois minutes':'cinq minutes';
-function recapText(){return KS.log.length?fr(`Aujourd'hui, tu as rangé : ${KS.log.join(' · ')}.`):"Rien de rangé pour l'instant."}
+/* forme d'un caillou : contour lissé passant par 8 points un peu irréguliers */
+function blob(w,h,r){
+  const hw=w/2,hh=h/2,j=()=>(r()-.5)*5;
+  const P=[[-hw+12+j(),-hh+j()],[hw-14+j(),-hh-1+j()],[hw+j(),-hh+12+j()],[hw-1+j(),hh-9+j()],[hw-15+j(),hh+j()],[-hw+13+j(),hh+1+j()],[-hw+j(),hh-10+j()],[-hw-1+j(),-hh+11+j()]];
+  const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],f=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
+  let d='M'+f(m(P[7],P[0]));P.forEach((p,i)=>{d+=` Q${f(p)} ${f(m(p,P[(i+1)%8]))}`});return d+'Z';
+}
+const meas=document.createElement('canvas').getContext('2d'),ST=[];
+function shapeStone(s){
+  const t=lab(s.i);meas.font='600 15px Figtree,system-ui,sans-serif';const tw=meas.measureText(t).width;
+  const w=Math.max(92,Math.min(212,tw+40)),fs=tw+40>212?Math.max(11,15*(212-40)/tw):15;
+  s.w=w;s.g.querySelector('path').setAttribute('d',blob(w,40,mulberry(hash(dk+'|pierre'+s.i))));
+  const tx=s.g.querySelector('text');tx.textContent=t;tx.style.fontSize=fs.toFixed(1)+'px';
+  s.g.setAttribute('aria-label','Poser « '+t+' » sur le cairn');
+}
+const LAYS={w:{vb:'0 0 560 330',p:[150,290],c:[410,270],ground:312,arm:[548,312]},n:{vb:'0 50 320 550',p:[160,262],c:[160,560],ground:582,arm:[296,580]}};
+let L=LAYS.w;
+const inCairn=i=>CS.c.includes(i);
+const pileOrder=()=>[0,1,2,3,4,5].filter(i=>!inCairn(i));
+function pileSlot(i){const k=pileOrder().indexOf(i),j=JIT[i];return[L.p[0]+j.x,L.p[1]-k*36,j.r]}
+function cairnSlot(i){const k=CS.c.indexOf(i),j=JIT[i],sd=k%2?1:-1;return[L.c[0]+sd*(2+j.c),L.c[1]-k*37,sd*1.2+j.rr]}
+const slot=i=>inCairn(i)?cairnSlot(i):pileSlot(i);
+function setS(s,x,y,a){s.x=x;s.y=y;s.a=a;s.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(2)})`)}
+function syncStone(s){
+  const p=!inCairn(s.i);s.g.classList.toggle('pile',p);
+  if(p){s.g.setAttribute('tabindex','0');s.g.setAttribute('role','button');s.g.removeAttribute('aria-hidden')}
+  else{s.g.setAttribute('tabindex','-1');s.g.removeAttribute('role');s.g.setAttribute('aria-hidden','true')}
+}
+function order(){pileOrder().forEach(i=>caStones.appendChild(ST[i].g));CS.c.forEach(i=>caStones.appendChild(ST[i].g))}
+function layoutAll(){order();ST.forEach(s=>{s.tok=(s.tok||0)+1;const[x,y,a]=slot(s.i);setS(s,x,y,a);syncStone(s)})}
+function setLayout(){
+  L=LAYS[narrowMQ.matches?'n':'w'];caSvg.setAttribute('viewBox',L.vb);caSvg.classList.toggle('w',L===LAYS.w);caSvg.classList.toggle('n',L===LAYS.n);
+  $('#casocle').setAttribute('transform',`translate(${L.c[0]} ${L.ground-10})`);camarm.setAttribute('transform',`translate(${L.arm[0]} ${L.arm[1]})`);
+  layoutAll();
+}
+/* lancer un caillou en cloche, ou le laisser retomber */
+function throwTo(s,to,H,done){
+  const tok=s.tok=(s.tok||0)+1,x0=s.x,y0=s.y,a0=s.a,[x1,y1,a1]=to;
+  tween(640,t=>{if(s.tok!==tok)return;const e=easeIO(t);setS(s,x0+(x1-x0)*e,y0+(y1-y0)*t-H*4*t*(1-t),a0+(a1-a0)*e+(1-t)*t*40)},()=>{if(s.tok===tok&&done)done()});
+}
+function dropTo(s,to){const tok=s.tok=(s.tok||0)+1,x0=s.x,y0=s.y,a0=s.a,[x1,y1,a1]=to;tween(420,t=>{if(s.tok!==tok)return;setS(s,x0+(x1-x0)*t,y0+(y1-y0)*bounceOut(t),a0+(a1-a0)*t)})}
+function landFx(s){s.g.classList.remove('land');void s.g.getBoundingClientRect();s.g.classList.add('land');setTimeout(()=>s.g.classList.remove('land'),400)}
+function tocSound(n){
+  if(!audio())return;const k=sound==='silence'?.35:1,t=ac.currentTime;
+  const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(230-n*14,t);o.frequency.exponentialRampToValueAtTime(85,t+.1);
+  g.gain.setValueAtTime(.32*k,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(master);o.start(t);o.stop(t+.17);
+  const b=ac.createBufferSource();b.buffer=noise('white');const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1600+n*120;bp.Q.value=1.4;
+  const e=ac.createGain();e.gain.setValueAtTime(.45*k,t);e.gain.exponentialRampToValueAtTime(.001,t+.06);b.connect(bp);bp.connect(e);e.connect(master);b.start(t,Math.random()*.5,.07);
+}
+const left=()=>6-CS.c.length;
+function status(){const n=left();catitle.textContent=n?`${n} caillou${n>1?'x':''} dans le tas`:'Cairn monté.'}
+const hint=()=>`${touch?'Touche':'Clique sur'} un caillou du tas pour le poser sur le cairn.`;
+function recapText(){return CS.log.length?fr(`Aujourd'hui, tu as posé : ${CS.log.join(' · ')}.`):"Rien de posé pour l'instant."}
+function monthLine(){
+  const n=CS.n;if(!n){camonth.textContent='';return}
+  const tier=n<12?'Un joli petit cairn.':n<40?'On commence à le voir depuis la vallée.':n<100?'Les randonneurs le prennent en photo.':'Il est sur les cartes IGN.';
+  camonth.textContent=fr(`${n} caillou${n>1?'x':''} posé${n>1?'s':''} ce mois-ci. ${tier}`);
+}
 function showDone(again){
-  const evening=new Date().getHours()>=17;
-  kcount.textContent='';
-  if(again)kmsg.textContent="Déjà rangé aujourd'hui.";
-  kmsg2.textContent=evening?"Le tire-bouchon, c'est pour maintenant.":"Ah, il restait le tire-bouchon. Celui-là, c'est pour ce soir.";kmsg2.hidden=false;
-  krecap.textContent=recapText();krecap.hidden=!evening;
-  $('#krecapbtn').hidden=evening;$('#kreset').hidden=false;
+  const evening=new Date().getHours()>=17;cacount.textContent='';
+  if(again)camsg.textContent="Ton cairn du jour est déjà monté.";
+  camsg2.textContent=evening?"Il est l'heure de redescendre. Le cairn garde tout ça pour la nuit.":"Il reste là-haut. Les randonneurs suivants le verront.";camsg2.hidden=false;
+  carecap.textContent=recapText();carecap.hidden=!evening;
+  $('#carecapbtn').hidden=evening;$('#careset').hidden=false;camarm.classList.add('up');monthLine();
 }
-function fold(b){
-  if(b.done)return;const i=blades.indexOf(b);
-  b.done=true;KS.c[i]=true;const l=lab(i);if(!KS.log.includes(l))KS.log.push(l);saveK();
-  b.g.classList.add('closed');syncChips();
-  kcount.textContent=fr(`${l} : rangée.`);
-  animBlade(b,b.closed,480,()=>{
-    khandle.classList.remove('shake');void khandle.getBBox();khandle.classList.add('shake');clacSound();
-    clac.setAttribute('x',b.px<240?150:268);clac.setAttribute('y',190);clac.classList.add('on');setTimeout(()=>clac.classList.remove('on'),450);
-    status();
-    if(!left())finishKnife();
-  });
+function finishCairn(){
+  cacount.textContent='';camsg.textContent=fr(`Bien posé. Maintenant, tu t'assieds à côté pendant ${durTxt()}.`);
+  camsg2.textContent='La pause démarre…';camsg2.hidden=false;camarm.classList.add('up');
+  setTimeout(()=>{if(!run)begin();showDone(false)},1700);
 }
-function finishKnife(){
-  kcount.textContent='';kmsg.textContent=`Fermé. Comme toi, pour ${durTxt()}.`;
-  kmsg2.textContent='La pause démarre…';kmsg2.hidden=false;
-  tween(1200,t=>cork.setAttribute('transform',`rotate(${(90-90*backOut(t)).toFixed(2)} 240 214)`));
-  setTimeout(()=>{if(!run)begin();showDone(false)},1600);
+function poser(i){
+  if(inCairn(i)||CS.c.length>=6)return;
+  const s=ST[i],hadFocus=document.activeElement===s.g;audio();
+  CS.c.push(i);const l=lab(i);if(!CS.log.includes(l))CS.log.push(l);CS.n++;saveC();
+  caStones.appendChild(s.g);syncStone(s);syncInputs();
+  const to=cairnSlot(i),H=Math.max(50,(s.y-to[1])*.35+70);
+  throwTo(s,to,H,()=>{tocSound(CS.c.indexOf(i));landFx(s)});
+  setTimeout(()=>{status();monthLine();if(CS.c.length===6)finishCairn()},still?0:660);
+  pileOrder().forEach(j=>{const t=ST[j],sl=pileSlot(j);if(Math.abs(t.y-sl[1])>.5)setTimeout(()=>dropTo(t,sl),still?0:110)});
+  cacount.textContent=fr(`« ${l} » est sur le cairn.`);
+  if(hadFocus){const nx=pileOrder();(nx.length?ST[nx[nx.length-1]].g:$('#caedit')).focus({preventScroll:true})}
 }
-blades.forEach(b=>{
-  b.g.addEventListener('click',()=>fold(b));
-  b.g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fold(b)}});
-  if(!touch){
-    b.g.addEventListener('mouseenter',()=>{if(!b.done)animBlade(b,b.open+(b.px<240?9:-9),220)});
-    b.g.addEventListener('mouseleave',()=>{if(!b.done)animBlade(b,b.open,220)});
-  }
+for(let i=0;i<6;i++){
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','stone s'+i);g.dataset.i=i;
+  g.innerHTML=`<g class="in" style="animation-delay:${(-i*.53).toFixed(2)}s"><path/><text x="0" y="1" text-anchor="middle" dominant-baseline="central"></text></g>`;
+  caStones.appendChild(g);const s={i,g,w:120,x:0,y:0,a:0};ST.push(s);shapeStone(s);
+  g.addEventListener('click',()=>poser(i));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poser(i)}});
+}
+$('#careset').addEventListener('click',()=>{
+  const back=CS.c.slice().reverse();CS.c=[];saveC();order();
+  back.forEach((i,k)=>{const s=ST[i];syncStone(s);setTimeout(()=>throwTo(s,pileSlot(i),60),still?0:k*90)});
+  camsg.textContent='';camsg2.hidden=true;carecap.hidden=true;$('#carecapbtn').hidden=true;$('#careset').hidden=true;camarm.classList.remove('up');
+  cacount.textContent=hint();status();syncInputs();
 });
-$('#kreset').addEventListener('click',()=>{
-  blades.forEach((b,i)=>{b.done=false;KS.c[i]=false;b.g.classList.remove('closed');animBlade(b,b.open,600)});saveK();syncChips();
-  cork.setAttribute('transform','rotate(90 240 214)');
-  kmsg.textContent='';kmsg2.hidden=true;krecap.hidden=true;$('#krecapbtn').hidden=true;$('#kreset').hidden=true;
-  kcount.textContent=`${verb} pour la refermer.`;status();
-});
-$('#krecapbtn').addEventListener('click',()=>{krecap.textContent=recapText();krecap.hidden=!krecap.hidden});
-kchips.innerHTML=sugg.map((l,i)=>`<button type="button" data-i="${i}"></button>`).join('');
-kchips.querySelectorAll('button').forEach((x,i)=>x.addEventListener('click',()=>fold(blades[i])));
+$('#carecapbtn').addEventListener('click',()=>{carecap.textContent=recapText();carecap.hidden=!carecap.hidden});
 /* éditeur de casquettes */
-sugg.forEach((s,i)=>{
-  const inp=document.createElement('input');inp.type='text';inp.maxLength=20;inp.placeholder=s;inp.value=KS.l[i]||'';inp.id='kin-'+i;inp.setAttribute('aria-label','Casquette '+(i+1));
-  inp.addEventListener('input',()=>{KS.l[i]=inp.value;saveK();refreshLabels()});
-  kinputs.appendChild(inp);
+sugg.forEach((sg,i)=>{
+  const inp=document.createElement('input');inp.type='text';inp.maxLength=20;inp.placeholder=sg;inp.value=CS.l[i]||'';inp.id='cain-'+i;inp.setAttribute('aria-label','Casquette '+(i+1));
+  inp.addEventListener('input',()=>{CS.l[i]=inp.value;saveC();shapeStone(ST[i])});
+  cainputs.appendChild(inp);
 });
-$('#kedit').addEventListener('click',()=>{const ed=$('#keditor'),open=ed.hidden;ed.hidden=!open;$('#kedit').setAttribute('aria-expanded',String(open));if(open)$('#kin-0').focus()});
-const chipMQ=matchMedia('(max-width:860px)');
-function bladeTab(){blades.forEach(b=>{if(chipMQ.matches){b.g.setAttribute('tabindex','-1');b.g.setAttribute('aria-hidden','true')}else{b.g.setAttribute('tabindex',b.done?'-1':'0');b.g.removeAttribute('aria-hidden')}})}
-if(chipMQ.addEventListener)chipMQ.addEventListener('change',bladeTab);
-function syncChips(){kchips.querySelectorAll('button').forEach((x,i)=>{x.disabled=blades[i].done});blades.forEach((b,i)=>{const inp=$('#kin-'+i);if(inp)inp.disabled=b.done});bladeTab()}
+function syncInputs(){for(let i=0;i<6;i++){const inp=$('#cain-'+i);if(inp)inp.disabled=inCairn(i)}}
+$('#caedit').addEventListener('click',()=>{const ed=$('#caeditor'),open=ed.hidden;ed.hidden=!open;$('#caedit').setAttribute('aria-expanded',String(open));if(open){const f=[0,1,2,3,4,5].find(i=>!inCairn(i));$('#cain-'+(f==null?0:f)).focus()}});
+const narrowMQ=matchMedia('(max-width:560px)');
+if(narrowMQ.addEventListener)narrowMQ.addEventListener('change',setLayout);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ST.forEach(shapeStone));
 /* état du jour */
-blades.forEach(b=>{if(b.done){setBlade(b,b.closed);b.g.classList.add('closed')}});
-refreshLabels();syncChips();status();
-kcount.textContent=`${verb} pour la refermer.`;
-if(!left()){cork.setAttribute('transform','rotate(0 240 214)');showDone(true)}
-const tocut=$('#tocut');if(tocut)tocut.addEventListener('click',()=>$('.knife').scrollIntoView({behavior:still?'auto':'smooth',block:'start'}));
+setLayout();syncInputs();status();monthLine();
+cacount.textContent=hint();
+if(!left())showDone(true);
+const tocut=$('#tocut');if(tocut)tocut.addEventListener('click',()=>$('.cairn').scrollIntoView({behavior:still?'auto':'smooth',block:'start'}));
 
 /* ---------- panneau du refuge ---------- */
 const sign=$('#sign');let signT=null,signEnd=0;
