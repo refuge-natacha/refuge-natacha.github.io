@@ -27,7 +27,8 @@ async def main():
                 await pg.click('#snd'); await pg.keyboard.press('Escape'); esc=await pg.is_hidden('#sndpop'); f2=await pg.evaluate('document.activeElement.id')
                 line+=f" | menu opens {op}, focus on {foc}, keyboard pick -> '{after.strip()}', closes {closed}, outside-click closes {outside}, Esc closes {esc}, focus back {f2}"
             await pg.reload(); await pg.wait_for_timeout(300)
-            line+=f" | remembered: {await pg.evaluate('document.querySelector(\".popt[aria-checked=true]\").dataset.s')}"
+            rem=await pg.evaluate('document.querySelector(".popt[aria-checked=true]").dataset.s')
+            line+=f" | remembered: {rem}"
             print(line); await pg.close()
         print('errors',errs); await b.close()
 asyncio.run(main())

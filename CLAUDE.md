@@ -40,8 +40,14 @@ Données locales (`localStorage`) : `refuge-ciel`, `refuge-son`, `refuge-vol`, `
 Scripts Playwright dans `outils/tests/` (ils ouvrent `index.html` en local et écrivent leurs captures dans `outils/tests/captures/`) :
 
 ```
-pip install playwright pillow && playwright install chromium
-python3 outils/tests/fit.py       # aucun texte qui déborde, sur 11 tailles d'écran
+pip install playwright pillow && python3 -m playwright install chromium
+sh outils/tests/verifier.sh       # lance tout ; doit finir par « TOUT EST OK » (~3 min)
+```
+
+Le détail de chaque test est écrit dans `outils/tests/captures/journaux/`. Les scripts doivent rester compatibles avec le Python 3.9 du Mac (pas de `\` dans les `{…}` d'une f-string). Les tests un par un :
+
+```
+python3 outils/tests/fit.py       # aucun texte qui déborde, sur 4 tailles d'écran
 python3 outils/tests/jump.py      # rien ne saute, le bouton de pause tient dans le 1er écran
 python3 outils/tests/teaser.py    # carte repliée sur mobile, feuille, Échap, focus
 python3 outils/tests/sound.py     # choix du son (ordinateur et téléphone), mémorisation

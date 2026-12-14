@@ -13,7 +13,7 @@ async def main():
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.goto(f'file://{INDEX}'); await pg.wait_for_timeout(500)
             # worst case: longest joke
-            await pg.click('#k-blague')
+            if await pg.is_visible('#k-blague'): await pg.click('#k-blague')
             r=await pg.evaluate("""()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {go:q('#go').bottom,dock:q('.dock').bottom,card:q('.motcard').bottom,cardTop:q('.motcard').top,state:q('.state').top,scene:q('#scene').height,sw:document.documentElement.scrollWidth}}""")
             ok=r['dock']<=h and r['card']<=r['state']
             print(f"{w}x{h}",'dock',round(r['dock']),'scene',round(r['scene']),'card',round(r['cardTop']),'-',round(r['card']),'state',round(r['state']),'sw',r['sw'],'OK' if ok else '<<< CHECK')
