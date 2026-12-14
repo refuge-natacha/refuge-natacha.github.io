@@ -1,0 +1,5 @@
+outils/tests/captures/
+outils/qr/*.stl
+outils/qr/*.3mf
+outils/qr/*.png
+__pycache__/
