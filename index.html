@@ -629,22 +629,15 @@ window.__decor={key,preview,name:pal.n,moon,mist,snow};
 .fig .skin{fill:light-dark(#f1c7a6,#d8a585)}.fig .hair{fill:light-dark(#3a2a4c,#140e1e)}.fig .shirt{fill:light-dark(#8572c4,#7a68c0)}
 .fig .face{fill:#2a2145}.fig .smile,.fig .crease{fill:none;stroke:#2a2145;stroke-width:2;stroke-linecap:round}
 .fig .skin2{fill:light-dark(#dcab88,#bf8c6b)}.fig .ew{fill:#fff}
+.fig .lim,.fig .neck,.fig .sleeve,.fig .forearm,.fig .palm,.fig .fing,.fig .thumb{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .lim{stroke:light-dark(#8572c4,#7a68c0);stroke-width:11}.fig .torso{stroke:light-dark(#8572c4,#7a68c0);stroke-width:8;stroke-linejoin:round}
+.fig .neck{stroke:light-dark(#f1c7a6,#d8a585);stroke-width:10}
+.fig .sleeve{stroke:light-dark(#8572c4,#7a68c0);stroke-width:30}.fig .forearm{stroke:light-dark(#f1c7a6,#d8a585);stroke-width:20}
+.fig .palm{stroke:light-dark(#f1c7a6,#d8a585);stroke-width:25}.fig .fing{stroke:light-dark(#f1c7a6,#d8a585);stroke-width:18}.fig .thumb{stroke:light-dark(#e8b994,#cf9a78);stroke-width:9}
 .fig .arm{fill:none;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke:light-dark(#8572c4,#7a68c0)}
 .fig .chair{fill:light-dark(#e3d8f2,#3a3260)}.fig .desk{fill:light-dark(#c4b2e6,#4a4175)}
 .fig .a{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .fig .far{fill:light-dark(#b39fe0,#4a4175)}.fig .sight{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:4 6;stroke-linecap:round}
-.fig .nk,.fig .sh,.fig .tw,.fig .eyes,.fig .el,.fig .hd{transform-box:view-box;transition:transform .9s ease-in-out}
-.fig .eo,.fig .ec,.fig .sight,.fig .crease{transition:opacity .4s}
-.fig .nk{transform-origin:100px 76px}.fig .tw{transform-origin:100px 110px}.fig .el{transform-origin:100px 60px}.fig .hd{transform-origin:110px 72px}
-.fig .h0,.fig .h1{transition:opacity .4s}.fig[data-pose="0"] .h1,.fig[data-pose="1"] .h0{opacity:0}
-.fig[data-pose="0"] .nk{transform:rotate(22deg)}.fig[data-pose="1"] .nk{transform:rotate(-22deg)}
-.fig[data-pose="0"] .sh{transform:translateY(-12px)}.fig[data-pose="1"] .sh{transform:none}
-.fig[data-pose="0"] .tw{transform:translateX(14px) scaleX(.7)}.fig[data-pose="1"] .tw{transform:translateX(-14px) scaleX(.7)}
-.fig[data-pose="0"] .eyes{transform:translateX(4px)}.fig[data-pose="1"] .eyes{transform:translateX(-4px)}
-.fig[data-pose="0"] .el{transform:scaleX(1.12)}.fig[data-pose="1"] .el{transform:scaleX(.74)}
-.fig[data-pose="0"] .hd{transform:rotate(0)}.fig[data-pose="1"] .hd{transform:rotate(180deg)}
-.fig[data-pose="1"] .crease{opacity:0}
-.fig[data-pose="0"] .ec,.fig[data-pose="1"] .eo,.fig[data-pose="1"] .sight{opacity:0}
 .card h3{font-size:26px;margin-top:16px}
 .card p{margin:8px 0 0;flex:1}
 .card .row{display:flex;align-items:center;gap:12px;margin-top:16px}
@@ -1472,20 +1465,79 @@ $('#eform').addEventListener('submit',ev=>{
   at(7600,()=>{bub.classList.remove('on')});
   at(7900,()=>{valley.classList.remove('marmot-up');edone.textContent="C'est parti dans la montagne. Elle ne le répétera à personne.";shouting=false;eshout.disabled=false;eshout.textContent='Crier dans la vallée';ti=(ti+1)%TEAMS.length;showTeams()});
 });
-/* ---------- étirements du jour ---------- */
-const HEAD=(x,y)=>`<rect class="skin" x="${x-7}" y="${y+10}" width="14" height="20" rx="4"/><circle class="skin" cx="${x}" cy="${y}" r="17"/><path class="hair" d="M${x-17} ${y-1} a17 17 0 0 1 34 0 q-9 -6 -17 -5 q-8 -1 -17 5z"/><g class="eyes"><circle class="face" cx="${x-6}" cy="${y+2}" r="2.2"/><circle class="face" cx="${x+6}" cy="${y+2}" r="2.2"/></g><path class="smile" d="M${x-5} ${y+8} q5 4 10 0"/>`;
-const BASE='<rect class="chair" x="62" y="38" width="76" height="98" rx="14"/>';
-const TORSO='<path class="shirt" d="M64 136 V98 q0 -20 22 -22 h28 q22 2 22 22 V136z"/>';
-const ARMS='<rect class="shirt" x="58" y="92" width="15" height="34" rx="7.5"/><rect class="shirt" x="127" y="92" width="15" height="34" rx="7.5"/><circle class="skin" cx="65.5" cy="127" r="7"/><circle class="skin" cx="134.5" cy="127" r="7"/>';
-const DESK='<rect class="desk" x="20" y="124" width="160" height="12" rx="3"/>';
-const FIG={
- nuque:BASE+TORSO+ARMS+DESK+`<g class="nk">${HEAD(100,50)}</g><path class="a" d="M128 20 a32 32 0 0 1 10 30"/><path class="a" d="M131 46 l7 6 l4 -9"/><path class="a" d="M72 20 a32 32 0 0 0 -10 30"/><path class="a" d="M69 46 l-7 6 l-4 -9"/>`,
- epaules:BASE+'<rect class="skin" x="93" y="56" width="14" height="24" rx="4"/><path class="shirt" d="M70 136 V96 h60 V136z"/>'+`<g class="sh"><path class="shirt" d="M62 110 q0 -28 24 -30 h28 q24 2 24 30z"/>${ARMS}</g><circle class="skin" cx="100" cy="46" r="17"/><path class="hair" d="M83 45 a17 17 0 0 1 34 0 q-9 -6 -17 -5 q-8 -1 -17 5z"/><circle class="face" cx="94" cy="48" r="2.2"/><circle class="face" cx="106" cy="48" r="2.2"/><path class="smile" d="M95 54 q5 4 10 0"/>`+DESK+'<path class="a" d="M44 96 V64"/><path class="a" d="M37 72 l7 -9 l7 9"/><path class="a" d="M156 96 V64"/><path class="a" d="M149 72 l7 -9 l7 9"/>',
- dos:BASE+`<g class="tw">${TORSO}${ARMS}</g>`+DESK+HEAD(100,50)+'<path class="a" d="M44 100 q-10 -26 6 -44"/><path class="a" d="M42 64 l8 -9 l5 11"/><path class="a" d="M156 100 q10 -26 -6 -44"/><path class="a" d="M158 64 l-8 -9 l-5 11"/>',
- poitrine:BASE+TORSO+`<g class="el"><path class="arm" d="M76 84 L46 60 L86 42"/><path class="arm" d="M124 84 L154 60 L114 42"/></g>`+HEAD(100,50)+DESK+'<path class="a" d="M30 44 l-12 0 m0 0 l6 -6 m-6 6 l6 6"/><path class="a" d="M170 44 l12 0 m0 0 l-6 -6 m6 6 l-6 6"/>',
- yeux:'<circle class="far" cx="168" cy="40" r="9"/><path class="far" d="M126 110 L158 62 L176 86 L188 72 L200 92 V110Z"/><path class="sight" d="M84 62 L156 66"/>'+'<circle class="skin" cx="62" cy="68" r="38"/><path class="hair" d="M24 64 a38 38 0 0 1 76 -4 q-20 -12 -38 -10 q-20 0 -38 14z"/><g class="eo"><ellipse class="ew" cx="54" cy="68" rx="8" ry="6"/><ellipse class="ew" cx="78" cy="68" rx="8" ry="6"/><circle class="face" cx="58" cy="68" r="3.4"/><circle class="face" cx="82" cy="68" r="3.4"/></g><g class="ec"><path class="smile" d="M47 69 q7 5 14 0 M71 69 q7 5 14 0"/></g><path class="smile" d="M58 88 q8 5 16 0"/>',
- poignets:'<rect class="shirt" x="-4" y="57" width="64" height="30" rx="8"/><rect class="skin" x="52" y="62" width="62" height="20" rx="10"/>'+'<g class="hd"><rect class="skin" x="99" y="30" width="24" height="46" rx="10"/><rect class="skin" x="101" y="6" width="19" height="34" rx="8"/><ellipse class="skin" cx="98" cy="46" rx="5" ry="11" transform="rotate(-15 98 46)"/></g>'+'<g class="h0"><rect class="skin2" x="121" y="9" width="15" height="27" rx="7"/><path class="a" d="M164 24 q-6 -15 -24 -13"/><path class="a" d="M146 4 l-7 7 l8 5"/></g><g class="h1"><rect class="skin2" x="121" y="104" width="15" height="27" rx="7"/><path class="a" d="M164 116 q-6 15 -24 13"/><path class="a" d="M146 136 l-7 -7 l8 -5"/></g>'
+/* ---------- étirements du jour : petits pantins articulés ----------
+   Chaque figure est un squelette (épaules, coudes, mains, cou, tête). Une position se décrit
+   par quelques valeurs ; le passage d'une position à l'autre est calculé image par image,
+   donc les membres restent toujours attachés. */
+const eio=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const R2=(a,v)=>{const c=Math.cos(a),s=Math.sin(a);return[v[0]*c-v[1]*s,v[0]*s+v[1]*c]};
+const DEG=Math.PI/180,F1=n=>(+n).toFixed(1);
+/* coude par cinématique inverse : bras 27, avant-bras 25 */
+function ik(S,H,side){const a=27,b=25,dx=H[0]-S[0],dy=H[1]-S[1];let d=Math.hypot(dx,dy);d=Math.max(Math.abs(a-b)+.5,Math.min(a+b-.5,d));const t=Math.atan2(dy,dx)+side*Math.acos((a*a+d*d-b*b)/(2*a*d));return[S[0]+a*Math.cos(t),S[1]+a*Math.sin(t)]}
+const PDEF={nk:0,sh:0,tw:0,ey:0,lid:0,wr:0,hl:[84,121],hr:[116,121],el:null,er:null};
+const POSES={
+ nuque:[{nk:-26},{nk:26}],
+ epaules:[{sh:-12},{sh:0}],
+ poitrine:[{sh:-2,hl:[91,56],hr:[109,56],el:[48,62],er:[152,62]},{hl:[91,58],hr:[109,58],el:[72,70],er:[128,70]}],
+ dos:[{tw:-1,nk:-6,hl:[63,107],hr:[95,118]},{tw:1,nk:6,hl:[105,118],hr:[137,107]}],
+ yeux:[{ey:1},{lid:1}],
+ poignets:[{wr:-1},{wr:1}]
 };
+function poseOf(k,i){
+  const p=Object.assign({},PDEF,i>=0?POSES[k][i]:{});
+  const w=24*(1-.3*Math.abs(p.tw)),cx=100+p.tw*7;
+  p.sl=[cx-w,86+p.sh];p.sr=[cx+w,86+p.sh];
+  p.el=p.el||ik(p.sl,p.hl,1);p.er=p.er||ik(p.sr,p.hr,-1);
+  return p;
+}
+function mixP(a,b,t){const o={};for(const k in b){const x=a[k],y=b[k];o[k]=Array.isArray(y)?[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t]:typeof y==='number'?x+(y-x)*t:y}return o}
+function drawBody(p,now){
+  const br=now?Math.sin(now/760)*.8:0,sw=now?Math.sin(now/1500)*1.6:0;
+  const sl=[p.sl[0],p.sl[1]+br],sr=[p.sr[0],p.sr[1]+br],el=[p.el[0],p.el[1]+br*.6],er=[p.er[0],p.er[1]+br*.6];
+  const N=[100+p.tw*5,80],nk=(p.nk+sw)*DEG,up=R2(nk,[0,-1]),hc=[N[0]+up[0]*23,N[1]+up[1]*23],fx=p.tw*4.5;
+  const torso=`M${F1(sl[0]-2)} ${F1(sl[1])} Q${F1((sl[0]+sr[0])/2)} ${F1(sl[1]-5)} ${F1(sr[0]+2)} ${F1(sr[1])} L${F1(117+p.tw*3)} 128 L${F1(83+p.tw*3)} 128Z`;
+  const arm=(S,E,H)=>`<path class="lim" d="M${F1(S[0])} ${F1(S[1])} L${F1(E[0])} ${F1(E[1])} L${F1(H[0])} ${F1(H[1])}"/><circle class="skin" cx="${F1(H[0])}" cy="${F1(H[1])}" r="6"/>`;
+  return `<rect class="chair" x="63" y="36" width="74" height="98" rx="14"/>`
+   +`<path class="neck" d="M${F1(N[0])} ${F1(N[1]+4)} L${F1(N[0]+up[0]*12)} ${F1(N[1]+up[1]*12)}"/>`
+   +`<path class="shirt torso" d="${torso}"/><rect class="desk" x="20" y="124" width="160" height="12" rx="3"/>`
+   +(Math.abs(p.tw)>.05?(sg=>`<path class="a" style="opacity:${F1(Math.abs(p.tw))}" d="M${100-sg*16} 104 q${sg*16} 9 ${sg*32} 0 m${-sg*7} -6 l${sg*7} 6 l${-sg*8} 4"/>`)(Math.sign(p.tw)):'')
+   +arm(sl,el,p.hl)+arm(sr,er,p.hr)
+   +`<g transform="translate(${F1(hc[0])} ${F1(hc[1])}) rotate(${F1(p.nk+sw)})"><circle class="skin" r="15.5"/><path class="hair" d="M-15.5 -1 a15.5 15.5 0 0 1 31 0 q-8 -6 -15.5 -5 q-7.5 -1 -15.5 5z"/>`
+   +`<circle class="face" cx="${F1(fx-5.5)}" cy="2" r="2.1"/><circle class="face" cx="${F1(fx+5.5)}" cy="2" r="2.1"/><path class="smile" d="M${F1(fx-4.5)} 8 q4.5 3.5 9 0"/></g>`;
+}
+function drawFace(p,now){
+  const bl=now&&p.lid<.2&&(now%4300)<150?1:0,lid=Math.max(p.lid,bl),ry=6.2*(1-lid),px=p.ey*4+(now?Math.sin(now/900)*.7:0);
+  const eye=x=>lid>.85?`<path class="smile" d="M${x-7} 69 q7 5 14 0"/>`:`<ellipse class="ew" cx="${x}" cy="68" rx="8" ry="${F1(Math.max(.6,ry))}"/><circle class="face" cx="${F1(x+px)}" cy="68" r="${F1(Math.min(3.4,ry*.6+.4))}"/>`;
+  return `<circle class="far" cx="168" cy="40" r="9"/><path class="far" d="M126 110 L158 62 L176 86 L188 72 L200 92 V110Z"/>`
+   +`<path class="sight" style="opacity:${F1(p.ey*(1-lid))};stroke-dashoffset:${F1(now?-(now/45)%20:0)}" d="M86 66 L156 66"/>`
+   +`<circle class="skin" cx="62" cy="68" r="38"/><path class="hair" d="M24 64 a38 38 0 0 1 76 -4 q-20 -12 -38 -10 q-20 0 -38 14z"/>`
+   +eye(54)+eye(78)+`<path class="smile" d="M58 88 q8 5 16 0"/>`;
+}
+function drawWrist(p,now){
+  const A=(p.wr*76+(now?Math.sin(now/650)*2.5:0))*DEG,W=[114,74],d=R2(A,[1,0]),n=R2(A,[0,1]);
+  const at=(u,v)=>[W[0]+d[0]*u+n[0]*v,W[1]+d[1]*u+n[1]*v],tip=at(46,0),o=at(34,p.wr<0?15:-15);
+  return `<path class="sleeve" d="M-6 74 L58 74"/><path class="forearm" d="M50 74 L${W[0]} ${W[1]}"/>`
+   +`<path class="palm" d="M${F1(W[0])} ${F1(W[1])} L${F1(at(24,0)[0])} ${F1(at(24,0)[1])}"/><path class="fing" d="M${F1(at(22,0)[0])} ${F1(at(22,0)[1])} L${F1(tip[0])} ${F1(tip[1])}"/>`
+   +`<path class="thumb" d="M${F1(at(8,-9)[0])} ${F1(at(8,-9)[1])} L${F1(at(20,-13)[0])} ${F1(at(20,-13)[1])}"/>`
+   +`<g style="opacity:${F1(Math.min(1,Math.abs(p.wr)*1.6))}"><ellipse class="skin2" cx="${F1(o[0])}" cy="${F1(o[1])}" rx="10" ry="15" transform="rotate(${F1(A/DEG)} ${F1(o[0])} ${F1(o[1])})"/>`
+   +`<path class="a" style="opacity:.85" d="M${F1(o[0]+28)} ${F1(o[1])} h-12 m5 -5 l-5 5 l5 5"/></g>`;
+}
+function drawFig(k,p,now){return k==='yeux'?drawFace(p,now):k==='poignets'?drawWrist(p,now):drawBody(p,now)}
+const FIGS=new Set();let figRaf=0;
+function mkFig(el,k,i){const f={el,k,cur:poseOf(k,i),to:null,live:false};FIGS.add(f);el.innerHTML=drawFig(k,f.cur,0);return f}
+function poseTo(f,i,ms){f.from=f.cur;f.to=poseOf(f.k,i);f.t0=performance.now();f.dur=still?0:ms;f.el.dataset.pose=String(i);if(!figRaf)figRaf=requestAnimationFrame(figLoop)}
+function figLoop(now){
+  figRaf=0;let busy=false;
+  FIGS.forEach(f=>{
+    if(!f.el.isConnected){FIGS.delete(f);return}
+    if(f.to){const t=f.dur?Math.min(1,(now-f.t0)/f.dur):1;f.cur=mixP(f.from,f.to,eio(t));if(t>=1){f.cur=f.to;f.to=null}busy=true}
+    const live=f.live&&!still&&!document.hidden;if(live)busy=true;
+    if(f.to||live||f.dirty){f.el.innerHTML=drawFig(f.k,f.cur,live?now:0);f.dirty=live}
+  });
+  if(busy)figRaf=requestAnimationFrame(figLoop);
+}
+function wakeFigs(){if(!figRaf)figRaf=requestAnimationFrame(figLoop)}
+window.__figsvg=(k,i)=>`<svg class="fig" viewBox="0 0 200 140">${drawFig(k,poseOf(k,i),0)}</svg>`;
 const EX={
  nuque:{t:'La nuque',i:"Dos droit, épaules basses. On laisse la tête faire le travail.",s:[["Penche l'oreille droite vers l'épaule. Laisse peser la tête.",15,0],["De l'autre côté. Sans forcer.",15,1]]},
  epaules:{t:'Les épaules',i:"Le grand classique des journées de visio. Cinq fois.",s:Array.from({length:10},(_,k)=>k%2?["Relâche tout d'un coup en soufflant.",3,1]:["Monte les épaules vers les oreilles en inspirant.",3,0])},
@@ -1498,12 +1550,13 @@ const EXK=Object.keys(EX),sr=mulberry(hash(dk+'|etirements')),spool=EXK.slice(),
 for(let i=0;i<3;i++)todayEx.push(spool.splice(Math.floor(sr()*spool.length),1)[0]);
 const dur=k=>EX[k].s.reduce((t,x)=>t+x[1],0);
 const fmtDur=s=>s<60?`${s} s`:`${Math.floor(s/60)} min ${pad(s%60)}`;
-const figSvg=(k,pose)=>`<svg class="fig" viewBox="0 0 200 140" data-pose="${pose}" aria-hidden="true">${FIG[k]}</svg>`;
-$('#scards').innerHTML=todayEx.map(k=>`<article class="card" data-k="${k}">${figSvg(k,0)}<h3>${EX[k].t}</h3><p>${EX[k].i}</p><div class="row"><button class="ghost" type="button">Commencer · ${dur(k)} s</button></div></article>`).join('');
+const figSvg=k=>`<svg class="fig" viewBox="0 0 200 140" data-pose="0" aria-hidden="true"></svg>`;
+$('#scards').innerHTML=todayEx.map(k=>`<article class="card" data-k="${k}">${figSvg(k)}<h3>${EX[k].t}</h3><p>${EX[k].i}</p><div class="row"><button class="ghost" type="button">Commencer · ${dur(k)} s</button></div></article>`).join('');
 $('#schain').textContent='Enchaîner les trois · '+fmtDur(todayEx.reduce((t,k)=>t+dur(k),0));
 /* aperçu animé des cartes */
 const scards=[...document.querySelectorAll('#scards .card')];
-setInterval(()=>{if(still)return;scards.forEach(c=>{if(!c.classList.contains('on'))return;const f=c.querySelector('.fig');f.dataset.pose=f.dataset.pose==='0'?'1':'0'})},1700);
+scards.forEach(c=>{c._f=mkFig(c.querySelector('.fig'),c.dataset.k,0)});
+setInterval(()=>{if(still||document.hidden)return;scards.forEach(c=>{if(!c.classList.contains('on'))return;const f=c._f;poseTo(f,f.el.dataset.pose==='0'?1:0,950)})},1700);
 scards.forEach(c=>{c.addEventListener('mouseenter',()=>c.classList.add('on'));c.addEventListener('mouseleave',()=>c.classList.remove('on'))});
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;so.unobserve(c);c.classList.add('on');setTimeout(()=>{if(!c.matches(':hover'))c.classList.remove('on')},7000)}),{threshold:.6});scards.forEach(c=>so.observe(c))}
 /* séance guidée */
@@ -1515,8 +1568,8 @@ function showStep(){
   const k=S.q[S.qi],st=EX[k].s[S.si];
   $('#sct').textContent=S.q.length>1?`Étirement ${S.qi+1} sur ${S.q.length}`:'Étirement';
   $('#stitle').textContent=EX[k].t;
-  if(S.fk!==k){$('#sfig').innerHTML=figSvg(k,st[2]);S.fk=k}
-  const f=$('#sfig .fig');requestAnimationFrame(()=>{f.dataset.pose=String(st[2])});
+  if(S.fk!==k){$('#sfig').innerHTML=figSvg(k);S.f=mkFig($('#sfig .fig'),k,-1);S.f.live=true;S.fk=k;wakeFigs()}
+  poseTo(S.f,st[2],Math.min(1300,st[1]*450));
   sstep.textContent=fr(st[0]);
   S.end=Date.now()+st[1]*1000;S.stepDur=st[1];
   flashBox();
@@ -1550,6 +1603,7 @@ function openStretch(q){
   clearInterval(sT);sT=setInterval(sTick,200);$('#sstop').focus();
 }
 function closeStretch(){
+  $('#sfig').innerHTML='';
   clearInterval(sT);sT=null;S=null;sf.hidden=true;setInert(false);document.title=baseTitle;
   if(sOpener&&sOpener.focus)sOpener.focus();
 }

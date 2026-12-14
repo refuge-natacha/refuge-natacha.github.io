@@ -34,7 +34,7 @@ Petit site offert à Natacha (ma manager) pour un Secret Santa : une page pour s
 - **Le cairn du jour** (remplace le couteau suisse le 15/12/2026) : 6 cailloux = les casquettes du jour (modifiables, suggestions tirées de `CAPS`). Ils sont en tas branlant (« ta journée ») ; un clic lance le caillou sur le cairn (« toc »), ceux du dessus retombent. Cairn complet : une marmotte sort, la pause démarre. Récap le soir, compteur mensuel de cailloux. Deux dispositions : côte à côte, ou tas sur un rebord et cairn en bas (≤ 560 px). Les cailloux du tas tremblent en continu : dans les tests, cliquer avec `force=True`.
 - **Le cri de la vallée** : on écrit ce qui agace, l'écho le déforme, une marmotte commente ; version « envoyable sur Teams » ; compteur mensuel.
 - **Le couloir des sollicitations** : mini-jeu de 30 s (canvas). La randonneuse esquive des « T'as 2 min ? » qui tombent, attrape cafés et chocolats (+150 / +100 m), une marmotte la protège 5 s. Chaque touche lui fait dire « Oui, bien sûr ! » (−100 m). Altitude finale comparée au Sommet du jour, record gardé. Commandes : flèches, Q/D, souris ou doigt. `window.__JEU_S` raccourcit la partie (tests).
-- **Étirements** : 3 par jour, guidés en plein écran avec bips (chaque étirement dure 30 ou 40 s, en multiples ronds).
+- **Étirements** : 3 par jour, guidés en plein écran avec bips (chaque étirement dure 30 ou 40 s, en multiples ronds). Figures = petits pantins articulés dessinés en JS (`POSES`, `poseOf`, `drawBody` / `drawFace` / `drawWrist`) : coudes calculés par cinématique inverse, passage d'une position à l'autre interpolé image par image, respiration et clignement pendant la séance. Une position = quelques valeurs (`nk` inclinaison de tête, `sh` épaules, `tw` torsion, `hl`/`hr` mains, `el`/`er` coudes forcés, `ey`/`lid` regard, `wr` poignet). `window.__figsvg(k,i)` dessine une position (planche `figs.py`).
 
 Données locales (`localStorage`) : `refuge-ciel`, `refuge-son`, `refuge-vol`, `refuge-kind`, `refuge-deck-*`, `refuge-cimes`, `refuge-cairn`, `refuge-echo`, `refuge-jeu`, `refuge-bienvenue`.
 
@@ -61,9 +61,10 @@ python3 outils/tests/decorfit.py  # décor stable sur de nombreuses dates
 python3 outils/tests/jeu.py       # mini-jeu : ouverture, déplacement, fin, record, Échap, focus
 python3 outils/tests/bonus.py     # surprises du paysage : bulles, fumée, étoile filante
 python3 outils/tests/bienvenue.py # mot d'accueil : une seule fois, Échap, focus
+python3 outils/tests/etirements.py # les 6 pantins en séance : dessinés, animés, sans NaN, nettoyés
 ```
 
-Chaque script doit finir par `errors []` (aucune erreur JavaScript). `hero.py`, `figs.py` et `echo2.py` produisent surtout des captures à regarder.
+Chaque script doit finir par `errors []` (aucune erreur JavaScript). `hero.py`, `figs.py` (planche des pantins : `captures/figs.png` et `figs_nuit.png`) et `echo2.py` produisent surtout des captures à regarder.
 
 **Après toute modification : lancer les tests, regarder quelques captures, puis commit + push sur `main`.** Le site se met à jour tout seul en une ou deux minutes.
 
