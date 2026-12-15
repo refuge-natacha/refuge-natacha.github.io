@@ -2,4 +2,4 @@
 
 Une petite page pour souffler entre deux réunions.
 
-En ligne : https://thai-panditech.github.io/refuge/
+En ligne : https://refuge-natacha.github.io/

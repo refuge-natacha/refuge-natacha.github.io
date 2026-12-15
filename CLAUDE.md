@@ -2,9 +2,9 @@
 
 Petit site offert à Natacha (ma manager) pour un Secret Santa : une page pour souffler entre deux réunions, sur le thème de la montagne. Elle adore la randonnée, elle est très sollicitée, et on la surnomme « le couteau suisse » de la boîte.
 
-- En ligne : https://thai-panditech.github.io/refuge/ (GitHub Pages, branche `main`, racine)
+- En ligne : https://refuge-natacha.github.io/ (GitHub Pages, dépôt `refuge-natacha/refuge-natacha.github.io`, branche `main`, racine). Adresse choisie le 15/12/2026 pour ne pas montrer le pseudo de Thai (anonymat du Secret Santa).
 - Tout le site tient dans **un seul fichier** : `index.html` (HTML + CSS + JS inline, aucune dépendance à part Google Fonts).
-- Un QR code imprimé en 3D pointe vers cette adresse : **ne jamais changer l'URL ni renommer le dépôt**.
+- Un QR code imprimé en 3D pointe vers cette adresse : **une fois le QR imprimé, ne plus changer l'URL ni renommer le dépôt ou l'organisation**.
 - Une ancienne copie existe en artifact claude.ai ; elle n'est plus la référence. La référence, c'est ce dépôt.
 
 ## Règles de contenu (importantes)

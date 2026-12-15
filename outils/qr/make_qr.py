@@ -1,7 +1,7 @@
 import qrcode, numpy as np, trimesh, cv2
 from shapely.geometry import box
 from shapely.ops import unary_union
-URL='https://thai-panditech.github.io/refuge/'
+URL='https://refuge-natacha.github.io/'
 qr=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_Q,border=0,box_size=1)
 qr.add_data(URL);qr.make(fit=True)
 M=np.array(qr.get_matrix(),dtype=bool);n=M.shape[0]
