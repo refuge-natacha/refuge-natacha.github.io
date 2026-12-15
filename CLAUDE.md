@@ -13,7 +13,7 @@ Petit site offert à Natacha (ma manager) pour un Secret Santa : une page pour s
 - Les blagues sont de **vraies blagues**. Rien de gnangnan, rien de corporate, pas de lèche-bottes.
 - Les « mots du refuge » : secs, drôles ou justes, jamais flatteurs.
 - Écrire des phrases naturelles, qui ne sonnent pas « IA » (pas de « Plongeons dans… », pas de triplets d'adjectifs, pas de tirets à tout va, pas de formules creuses).
-- Citations : domaine public uniquement ; mes propres traductions sont marquées « traduction libre ».
+- Citations : domaine public uniquement ; mes propres traductions sont marquées « traduction libre ». Pas de maximes d'école (« Rien ne sert de courir », « Cultiver notre jardin ») : des phrases précises, drôles ou inattendues (Jerome K. Jerome, Lewis Carroll, Chesterton, Whymper, Jules Renard…). Vérifier la formulation exacte et l'auteur avant d'ajouter une citation ; dans le doute, on n'ajoute pas. Attention au domaine public en France : auteur mort depuis plus de 70 ans (pas Guitry avant 2028, pas Saint-Exupéry avant 2032).
 
 ## Règles d'interface (acquises après plusieurs itérations)
 

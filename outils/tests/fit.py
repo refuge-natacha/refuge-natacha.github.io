@@ -13,7 +13,7 @@ async def main():
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.goto(f'file://{INDEX}'); await pg.wait_for_timeout(500)
             over=0;sizes=[];n=0
-            for k,N in [('mot',80),('blague',68),('citation',36)]:
+            for k,N in [('mot',80),('blague',78),('citation',32)]:
                 await pg.click(f'#k-{k}')
                 for i in range(N):
                     if k=='blague' and await pg.is_visible('#reveal'): await pg.click('#reveal')
