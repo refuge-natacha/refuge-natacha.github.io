@@ -6,7 +6,7 @@
 ICI=$(cd "$(dirname "$0")" && pwd)
 JOURNAL="$ICI/captures/journaux"
 mkdir -p "$JOURNAL"
-TESTS="fit jump teaser sound cairn mod3 feat decorfit jeu bonus bienvenue etirements"
+TESTS="fit jump teaser sound cairn mod3 feat decorfit jeu bonus bienvenue etirements echo"
 ECHECS=""
 
 # Tout le JavaScript principal partage un même bloc : deux fonctions du même nom

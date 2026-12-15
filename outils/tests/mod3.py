@@ -28,12 +28,12 @@ async def main():
         await pg.press('#etext','Enter'); await pg.wait_for_timeout(1500)
         print('echo btn:',await pg.text_content('#eshout'),'| e0 blur:',await pg.evaluate("getComputedStyle(document.querySelector('#e0')).filter"),'| e1',await pg.text_content('#e1'))
         await pg.wait_for_timeout(2000); print('e2',await pg.text_content('#e2'),'| e3',await pg.text_content('#e3'))
-        await pg.wait_for_timeout(1800); print('bubble:',await pg.text_content('#mbub'))
-        await pg.wait_for_timeout(3000)
+        await pg.wait_for_timeout(2700); print('bubble:',await pg.text_content('#mbub'))
+        await pg.wait_for_timeout(4000)
         print('done:',await pg.text_content('#edone'),'| teams',await pg.is_visible('#eteams'),await pg.text_content('#etq'),'| count',await pg.text_content('#eavale'),'| btn',await pg.text_content('#eshout'))
         await (await pg.query_selector('.echo')).screenshot(path=f'{OUT}/m3_echo.png')
         # punctuation edge
-        await pg.fill('#etext','Ça suffit !'); await pg.press('#etext','Enter'); await pg.wait_for_timeout(3400); print('punct e3:',await pg.text_content('#e3'))
+        await pg.fill('#etext','Ça suffit !'); await pg.press('#etext','Enter'); await pg.wait_for_timeout(3900); print('punct e3:',await pg.text_content('#e3'))
         # phone
         ph=await b.new_page(viewport={'width':390,'height':844}); ph.on('pageerror',lambda e:errs.append(str(e)))
         await ph.goto(f'file://{INDEX}'); await ph.wait_for_timeout(500)

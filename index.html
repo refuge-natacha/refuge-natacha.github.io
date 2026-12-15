@@ -492,9 +492,11 @@ window.__decor={key,preview,name:pal.n,moon,mist,snow};
 #e0{left:8%;right:8%;bottom:44%;font-size:clamp(22px,2.6vw,30px);line-height:1.2}
 #e0{transition:opacity .45s ease,transform 1.4s ease-out;filter:blur(3px);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #e0.on{transform:translateY(-70px) scale(.55)}
-#e1{top:12%;left:7%;font-size:24px}
-#e2{top:24%;right:8%;font-size:20px}
-#e3{top:30%;left:0;right:0;font-size:16px}
+#e1{top:10%;left:6%;font-size:clamp(24px,3vw,34px)}
+#e2{top:22%;right:7%;font-size:clamp(20px,2.4vw,27px)}
+#e3{top:34%;left:4%;right:4%;font-size:clamp(26px,3.4vw,40px)}
+#e1,#e2,#e3{white-space:nowrap;text-shadow:0 2px 10px var(--field)}
+.huh #mface .eyeo{transform:rotate(-8deg) translateY(-2px)}
 #mface .eyec,#mface .brow{fill:none;stroke:light-dark(#2a2145,#e8e2f7);stroke-width:2.6;stroke-linecap:round}
 #mface .ew,#marmot .ew{fill:#fff}#mface .ep,#marmot .ep{fill:#2a2145}
 #mface .mouth{fill:light-dark(#2a2145,#05040f);transform-box:fill-box;transform-origin:center;transform:scale(.6,.12);transition:transform .25s ease}
@@ -1438,32 +1440,125 @@ avale(false);
 function showTeams(){$('#etq').textContent=fr('« '+TEAMS[ti]+' »');$('#eteams').hidden=false}
 $('#etnext').addEventListener('click',()=>{ti=(ti+1)%TEAMS.length;showTeams();$('#etcopy').textContent='Copier'});
 $('#etcopy').addEventListener('click',()=>{const t=TEAMS[ti];try{const p=navigator.clipboard&&navigator.clipboard.writeText(t);if(p&&p.then)p.then(()=>{$('#etcopy').textContent='Copié'}).catch(()=>{$('#etcopy').textContent='Sélectionne et copie'});else $('#etcopy').textContent='Sélectionne et copie'}catch(e){$('#etcopy').textContent='Sélectionne et copie'}});
+/* l'oreille de la montagne : mots connus d'abord, sinon une rime au hasard (mais toujours la même pour un mot) */
+const RIME=[
+ [/ouilles?$/,['grenouille','ratatouille','citrouille']],
+ [/(eil|eille)s?$/,['soleil','abeille','orteil','groseille']],
+ [/(ail|aille)s?$/,['ail','bétail','épouvantail','éventail']],
+ [/(oin|oint)s?$/,['foin','groin','pingouin']],
+ [/[st]ions?$/,['oignon','champignon','tire-bouchon','saucisson']],
+ [/(on|ons|ont|om)$/,['mouton','jambon','saucisson','accordéon','chaton']],
+ [/(otte|ote)s?$/,['marmotte','carotte','compote','culotte']],
+ [/(ette|ète)s?$/,['raclette','chaussette','galette','omelette','trompette']],
+ [/(aine|eine)s?$/,['baleine','fontaine','verveine']],
+ [/ines?$/,['tartine','praline','farine','sardine']],
+ [/(ain|in|ein|aim|int)s?$/,['lapin','sapin','boudin','pingouin']],
+ [/ages?$/,['fromage','alpage','nuage','coquillage']],
+ [/gnes?$/,['montagne','châtaigne','campagne']],
+ [/(eur|eure)s?$/,['beurre','skieur','déneigeur','bonheur']],
+ [/ures?$/,['confiture','fourrure','chaussure']],
+ [/(oir|oire)s?$/,['mouchoir','passoire','arrosoir','balançoire']],
+ [/(aire|ère|erre|air)s?$/,['gruyère','dromadaire','cafetière','primevère']],
+ [/(ard|art|ar)s?$/,['canard','homard','brouillard','lézard']],
+ [/(eau|eaux|aud|aut|ot|au|o)s?$/,['chapeau','sabot','escargot','blaireau','abricot']],
+ [/(ou|oux|oup|out|oût)s?$/,['caribou','hibou','bisou','genou','chou']],
+ [/(el|elle|èle)s?$/,['caramel','miel','bretelle','vermicelle']],
+ [/(ance|ence|ant|ent|an|and|ang|emps)s?$/,['piment','éléphant','croissant','torrent','goéland']],
+ [/(ait|ais|aient|et|ai)$/,['chalet','mollet','piolet','bonnet','sorbet']],
+ [/(é|ée|er|ez)s?$/,['pâté','café','canapé','thé glacé']],
+ [/(oire|ir|ire)s?$/,['tapir','menhir','soupir','navire']],
+ [/iques?$/,['barrique','bourrique','pique-nique']],
+ [/ules?$/,['libellule','pendule','renoncule']],
+ [/(ole|olle)s?$/,['casserole','luciole','farandole']],
+ [/(asse|ace)s?$/,['limace','glace','calebasse']],
+ [/esses?$/,['princesse','tresse','kermesse']],
+ [/oches?$/,['brioche','sacoche']],
+ [/illes?$/,['myrtille','chenille','vanille','quille']],
+ [/vres?$/,['lièvre','chèvre','poivre']],
+ [/bles?$/,['érable','sable','cartable']],
+ [/gues?$/,['vague','mangue','meringue']],
+ [/tres?$/,['huître','pupitre','chapitre']],
+ [/(pe|ppe)s?$/,['soupe','tulipe','crêpe','luge']],
+ [/(ol|ols)$/,['tournesol','rossignol','parasol']],
+ [/stes?$/,['piste','veste','sieste']],
+ [/(que|c|cs)$/,['hamac','bivouac','casque','flaque']],
+ [/ommes?$/,['pomme','gomme']],
+ [/umes?$/,['légume','enclume','plume']],
+ [/ises?$/,['cerise','banquise','valise']],
+ [/euses?$/,['berceuse','tondeuse','dépanneuse']],
+ [/ouses?$/,['ventouse','bouse','pelouse']],
+ [/(ade|ades)$/,['limonade','salade','pommade']],
+ [/ides?$/,['guide','orchidée']],
+ [/(ue|ues|u|us|ut)$/,['laitue','tortue','zébu','tissu']],
+ [/(ose|oses|ause)$/,['rose','framboise']],
+ [/(i|is|it|ie|ix|y)s?$/,['pissenlit','salsifis','ouistiti','spaghetti','tipi']]
+];
+const STOPW=new Set('les des une pas que qui quoi est sont encore toujours trop très plus moins moi toi lui elle elles nous vous ils avec pour dans sur sous mais donc alors tout tous toute toutes rien fait faire ça cela cette ces mon ton son mes tes ses leur leurs aussi même déjà jamais vraiment comme quand par chez entre vers sans être avoir été bien mal peu beaucoup'.split(' '));
+let shouts=0;
+function mishear(w){
+  const k=w.toLowerCase();if(HEAR[k])return HEAR[k];
+  if(k.length<3)return'';
+  for(const [re,c] of RIME)if(re.test(k)){const o=c.filter(x=>x!==k);return o[(hash(k)+shouts)%o.length]}
+  return'';
+}
+const HEARD=[
+ x=>`La montagne a compris « ${x} ». Elle trouve ça beaucoup moins grave.`,
+ x=>`« ${x} » ? La montagne ne voit pas où est le problème.`,
+ x=>`L'écho a transmis « ${x} ». En bas, personne n'a compris non plus.`,
+ x=>`La vallée a noté « ${x} ». Elle te le rend au dégel.`,
+ x=>`« ${x} », d'après le chamois. Il n'a jamais eu l'oreille fine.`,
+ x=>`Le glacier a gardé « ${x} ». Le reste a fondu en route.`,
+ x=>`J'ai entendu « ${x} », moi aussi. On classe l'affaire ?`
+];
+let hi=Math.floor(Math.random()*HEARD.length);
+/* la montagne répond à voix haute, seulement si un son est choisi en haut de page */
+function voixEcho(txt,vol,pitch){
+  try{
+    if(sound==='silence'||!window.speechSynthesis)return;
+    const v=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang)&&x.localService!==false);if(!v)return;/* voix de l'ordinateur seulement : rien ne part sur Internet */
+    const u=new SpeechSynthesisUtterance(txt);try{u.voice=v}catch(e){}u.lang=v.lang;u.rate=.8;u.pitch=pitch;
+    u.volume=Math.max(.05,Math.min(1,vol*Math.sqrt(volume()/.9||0)));speechSynthesis.speak(u);
+  }catch(e){}
+}
+try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}
 $('#eform').addEventListener('submit',ev=>{
   ev.preventDefault();
   const t=etext.value.trim().replace(/\s+/g,' ');
-  const w=t.split(' ').map(x=>x.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'')).filter(x=>/\p{L}/u.test(x));
+  const w=t.split(' ').map(x=>x.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'').replace(/^(l|d|j|m|t|s|n|c|qu)['’]/i,'')).filter(x=>/\p{L}/u.test(x));
   if(!w.length){etext.focus();return}
   if(shouting)return;shouting=true;eshout.disabled=true;eshout.textContent='La vallée répond…';
   $('#eteams').hidden=true;
-  const last=w[w.length-1],frag=f=>last.length>3?last.slice(-Math.max(2,Math.ceil(last.length*f))):last;
-  let heard='';for(const x of w){const k=x.toLowerCase();if(HEAR[k]){heard=HEAR[k];break}}
+  /* le mot qui revient : un mot connu de la montagne, sinon le dernier mot qui compte */
+  let target=null;
+  for(let i=w.length-1;i>=0;i--)if(HEAR[w[i].toLowerCase()]){target=w[i];break}
+  if(!target)for(let i=w.length-1;i>=0;i--){const k=w[i].toLowerCase();if(k.length>=3&&!STOPW.has(k)){target=w[i];break}}
+  if(!target)target=w[w.length-1];
+  const tl=target.toLowerCase(),frag=f=>tl.length>3?tl.slice(-Math.max(2,Math.ceil(tl.length*f))):tl;
+  const heard=mishear(target);shouts++;
+  let mid=frag(.55);if(heard&&(heard===mid||heard.endsWith(mid)))mid=frag(.35);
   avale(true);
   etext.value='';ecount.textContent='0 / 140';etext.blur();
   const vr=valley.getBoundingClientRect();if(vr.top<0||vr.bottom>innerHeight)valley.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});
   const at=(ms,f)=>setTimeout(f,ms);
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
   edone.textContent='…';
   flash(E[0],t,1,1100);
   at(500,()=>{valley.classList.add('awake','shock');edone.textContent="Oups, tu l'as réveillée."});
-  at(1300,()=>{valley.classList.remove('shock');mo(1.5,1.6);flash(E[1],'… '+frag(.55)+' …',.8,1300)});
+  at(1300,()=>{valley.classList.remove('shock');mo(1.5,1.6);flash(E[1],'… '+(tl.length>15?tl.slice(-13):tl)+' …',.95,1500);voixEcho(tl,.6,1)});
   at(1900,()=>mo(.6,.12));
-  at(2300,()=>{mo(1.1,1.1);flash(E[2],'… '+frag(.4)+' …',.55,1200)});
-  at(2850,()=>mo(.6,.12));
-  at(3200,()=>{valley.classList.add('tired');mo(.8,.6);flash(E[3],heard?'… '+heard+' ?':'… '+frag(.25)+' …',heard?.6:.3,1300)});
-  at(3700,()=>mo(.6,.12));
-  at(4200,()=>{valley.classList.remove('awake','tired');valley.classList.add('marmot-up');edone.textContent='…'});
-  at(4700,()=>{if(heard)bubble(fr(`La montagne a compris « ${heard} ». Elle trouve ça beaucoup moins grave.`));else{bubble(MARMOT[mi]);mi=(mi+1)%MARMOT.length}});
-  at(7600,()=>{bub.classList.remove('on')});
-  at(7900,()=>{valley.classList.remove('marmot-up');edone.textContent="C'est parti dans la montagne. Elle ne le répétera à personne.";shouting=false;eshout.disabled=false;eshout.textContent='Crier dans la vallée';ti=(ti+1)%TEAMS.length;showTeams()});
+  at(2400,()=>{mo(1.1,1.1);flash(E[2],'… '+mid+' …',.7,1300);voixEcho(mid,.35,.9)});
+  at(2950,()=>mo(.6,.12));
+  if(heard){
+    at(3500,()=>{valley.classList.add('huh');mo(1,1);flash(E[3],fr('… '+heard+' ?'),1,2600);voixEcho(heard+' ?',.5,1.5);edone.textContent="Elle a l'oreille un peu dure."});
+    at(4100,()=>mo(.6,.12));
+  }else{
+    at(3500,()=>{valley.classList.add('tired');mo(.8,.6);flash(E[3],'… '+frag(.25)+' …',.35,1300)});
+    at(4000,()=>mo(.6,.12));
+  }
+  at(heard?5600:4500,()=>{valley.classList.remove('awake','tired','huh');valley.classList.add('marmot-up');edone.textContent='…'});
+  at(heard?6100:5000,()=>{if(heard){bubble(fr(HEARD[hi](heard)));hi=(hi+1)%HEARD.length}else{bubble(MARMOT[mi]);mi=(mi+1)%MARMOT.length}});
+  at(heard?9400:7900,()=>{bub.classList.remove('on')});
+  at(heard?9700:8200,()=>{valley.classList.remove('marmot-up');edone.textContent="C'est parti dans la montagne. Elle ne le répétera à personne.";shouting=false;eshout.disabled=false;eshout.textContent='Crier dans la vallée';ti=(ti+1)%TEAMS.length;showTeams()});
 });
 /* ---------- étirements du jour : petits pantins articulés ----------
    Chaque figure est un squelette (épaules, coudes, mains, cou, tête). Une position se décrit
