@@ -6,12 +6,12 @@ import asyncio
 from playwright.async_api import async_playwright
 # Planche des pantins d'étirement : pour chaque exercice, repos / position 1 / position 2.
 # Utilise window.__figsvg(k,i) exposé par la page (i = -1 pour le repos).
-KS=['nuque','epaules','poitrine','dos','yeux','poignets']
+KS=['nuque','menton','yeux','machoire','epaules','poitrine','dos','flanc','sommet','poignets','mains']
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(); errs=[]
         for sky in ['light','dark']:
-            pg=await b.new_page(viewport={'width':840,'height':1200})
+            pg=await b.new_page(viewport={'width':840,'height':2000})
             await pg.add_init_script(f"try{{localStorage.setItem('refuge-ciel','{sky}')}}catch(e){{}}")
             pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.goto(f'file://{INDEX}'); await pg.wait_for_timeout(400)

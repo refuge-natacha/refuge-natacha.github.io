@@ -251,6 +251,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <p class="sstep" id="sstep" aria-live="polite"></p>
     <p class="stime" id="stime"></p>
     <div class="sbar"><i id="sbari"></i></div>
+    <p class="snext" id="snext" aria-live="polite"></p>
     <div class="sbtns"><button class="ghost" id="sskip" type="button">Passer</button><button class="go" id="sstop" type="button">Arrêter</button></div>
   </div>
 </div>
@@ -637,10 +638,19 @@ window.__decor={key,preview,name:pal.n,moon,mist,snow};
 .fig .sleeve{stroke:light-dark(#8572c4,#7a68c0);stroke-width:30}.fig .forearm{stroke:light-dark(#f1c7a6,#d8a585);stroke-width:20}
 .fig .palm{stroke:light-dark(#f1c7a6,#d8a585);stroke-width:25}.fig .fing{stroke:light-dark(#f1c7a6,#d8a585);stroke-width:18}.fig .thumb{stroke:light-dark(#e8b994,#cf9a78);stroke-width:9}
 .fig .arm{fill:none;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke:light-dark(#8572c4,#7a68c0)}
+.fig .bon{fill:var(--accent)}.fig .bonb{fill:color-mix(in srgb,var(--accent) 72%,#2a2145)}.fig .pom{fill:light-dark(#fff8ee,#f1e8dc)}
+.fig .blush{fill:#f28b82;opacity:.35}.fig .win{fill:light-dark(#fff,#262046)}.fig .mug{fill:light-dark(#fff,#d9d2ee)}
+.fig .mugh{fill:none;stroke:light-dark(#fff,#d9d2ee);stroke-width:2.5}.fig .steam{fill:none;stroke:light-dark(#b9aedd,#6b5fa3);stroke-width:2;stroke-linecap:round}
+.fig .crs{fill:none;stroke:light-dark(#c98f6b,#a8775a);stroke-width:1.8;stroke-linecap:round}.fig .knk{fill:none;stroke:light-dark(#d29d78,#b07f60);stroke-width:1.8;stroke-linecap:round}
+.fig .fing2{fill:none;stroke:light-dark(#f1c7a6,#d8a585);stroke-width:8;stroke-linecap:round}
 .fig .chair{fill:light-dark(#e3d8f2,#3a3260)}.fig .desk{fill:light-dark(#c4b2e6,#4a4175)}
 .fig .a{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .fig .far{fill:light-dark(#b39fe0,#4a4175)}.fig .sight{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:4 6;stroke-linecap:round}
-.card h3{font-size:26px;margin-top:16px}
+.card h3{font-size:26px;margin-top:2px}
+.kick{margin:16px 0 0!important;flex:none!important;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.smonth{margin:6px 0 0;color:var(--muted);font-size:15px;font-weight:600}.smonth:empty{display:none}
+.snext{margin:12px 0 0;color:var(--muted);font-size:15px;font-weight:600;min-height:1.4em}
+.stime.rep{font-size:clamp(34px,6vw,48px);padding-block:.2em}
 .card p{margin:8px 0 0;flex:1}
 .card .row{display:flex;align-items:center;gap:12px;margin-top:16px}
 .card .row .ghost{margin:0;flex:none}
@@ -673,6 +683,7 @@ footer p{margin:0}
     </div>
     <div class="cards" id="scards"></div>
     <p class="safe">Si ça tire ou que ça fait mal, on arrête. C'est une pause, pas une séance de sport.</p>
+    <p class="smonth" id="smonth"></p>
   </div>
 </section>
 </main>
@@ -1560,53 +1571,110 @@ $('#eform').addEventListener('submit',ev=>{
   at(heard?9400:7900,()=>{bub.classList.remove('on')});
   at(heard?9700:8200,()=>{valley.classList.remove('marmot-up');edone.textContent="C'est parti dans la montagne. Elle ne le répétera à personne.";shouting=false;eshout.disabled=false;eshout.textContent='Crier dans la vallée';ti=(ti+1)%TEAMS.length;showTeams()});
 });
-/* ---------- étirements du jour : petits pantins articulés ----------
+/* ---------- étirements du jour : petite randonneuse articulée ----------
    Chaque figure est un squelette (épaules, coudes, mains, cou, tête). Une position se décrit
    par quelques valeurs ; le passage d'une position à l'autre est calculé image par image,
-   donc les membres restent toujours attachés. */
+   et les coudes sont recalculés à chaque image : les membres restent toujours attachés.
+   La figure fait face à l'écran comme un miroir : « droite » pour Natacha = droite de l'écran. */
 const eio=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const R2=(a,v)=>{const c=Math.cos(a),s=Math.sin(a);return[v[0]*c-v[1]*s,v[0]*s+v[1]*c]};
 const DEG=Math.PI/180,F1=n=>(+n).toFixed(1);
-/* coude par cinématique inverse : bras 27, avant-bras 25 */
-function ik(S,H,side){const a=27,b=25,dx=H[0]-S[0],dy=H[1]-S[1];let d=Math.hypot(dx,dy);d=Math.max(Math.abs(a-b)+.5,Math.min(a+b-.5,d));const t=Math.atan2(dy,dx)+side*Math.acos((a*a+d*d-b*b)/(2*a*d));return[S[0]+a*Math.cos(t),S[1]+a*Math.sin(t)]}
-const PDEF={nk:0,sh:0,tw:0,ey:0,lid:0,wr:0,hl:[84,121],hr:[116,121],el:null,er:null};
+/* coude par cinématique inverse : bras 29, avant-bras 28 */
+function ik(S,H,side){const a=29,b=28,dx=H[0]-S[0],dy=H[1]-S[1];let d=Math.hypot(dx,dy);d=Math.max(Math.abs(a-b)+.5,Math.min(a+b-.5,d));const t=Math.atan2(dy,dx)+side*Math.acos((a*a+d*d-b*b)/(2*a*d));return[S[0]+a*Math.cos(t),S[1]+a*Math.sin(t)]}
+/* coude vers l'extérieur du corps ; « ein » le ramène vers le visage */
+function elbow(S,H,out,ein){
+  const e1=ik(S,H,1),e2=ik(S,H,-1),E=H[1]<S[1]-25?(e1[1]<e2[1]?e1:e2):(e1[0]-100)*out>(e2[0]-100)*out?e1:e2;/* main au-dessus de l'épaule : le coude passe par le haut */
+  if(!ein)return E;const T=[100+out*18,E[1]+12];return[E[0]+(T[0]-E[0])*ein,E[1]+(T[1]-E[1])*ein];
+}
+const PDEF={nk:0,sh:0,tw:0,sb:0,ey:0,lid:0,mo:0,wr:0,cn:0,op:.7,ein:0,bh:0,up:0,shk:0,hl:[84,121],hr:[116,121]};
 const POSES={
- nuque:[{nk:-26},{nk:26}],
- epaules:[{sh:-12},{sh:0}],
- poitrine:[{sh:-2,hl:[91,56],hr:[109,56],el:[48,62],er:[152,62]},{hl:[91,58],hr:[109,58],el:[72,70],er:[128,70]}],
- dos:[{tw:-1,nk:-6,hl:[63,107],hr:[95,118]},{tw:1,nk:6,hl:[105,118],hr:[137,107]}],
+ nuque:[{nk:26},{nk:-26}],
+ menton:[{cn:1},{cn:0}],
  yeux:[{ey:1},{lid:1}],
- poignets:[{wr:-1},{wr:1}]
+ machoire:[{mo:1,lid:.9},{mo:0}],
+ epaules:[{sh:-12},{sh:2,lid:1}],
+ poitrine:[{sh:-2,bh:1,hl:[90,54],hr:[110,54]},{bh:1,hl:[91,56],hr:[109,56],ein:.85}],
+ dos:[{tw:1,nk:6,hl:[105,118],hr:[137,107]},{tw:-1,nk:-6,hl:[63,107],hr:[95,118]}],
+ flanc:[{sb:-1,hr:[70,30],hl:[79,121]},{sb:1,hl:[130,30],hr:[121,121]}],
+ sommet:[{up:1,sh:-4,hl:[96,27],hr:[104,27]},{shk:1,hl:[80,117],hr:[120,117]}],
+ poignets:[{wr:-1},{wr:1}],
+ mains:[{op:0},{op:1}]
 };
-function poseOf(k,i){
-  const p=Object.assign({},PDEF,i>=0?POSES[k][i]:{});
-  const w=24*(1-.3*Math.abs(p.tw)),cx=100+p.tw*7;
-  p.sl=[cx-w,86+p.sh];p.sr=[cx+w,86+p.sh];
-  p.el=p.el||ik(p.sl,p.hl,1);p.er=p.er||ik(p.sr,p.hr,-1);
-  return p;
-}
+function poseOf(k,i){return Object.assign({},PDEF,i>=0?POSES[k][i]:{})}
 function mixP(a,b,t){const o={};for(const k in b){const x=a[k],y=b[k];o[k]=Array.isArray(y)?[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t]:typeof y==='number'?x+(y-x)*t:y}return o}
-function drawBody(p,now){
-  const br=now?Math.sin(now/760)*.8:0,sw=now?Math.sin(now/1500)*1.6:0;
-  const sl=[p.sl[0],p.sl[1]+br],sr=[p.sr[0],p.sr[1]+br],el=[p.el[0],p.el[1]+br*.6],er=[p.er[0],p.er[1]+br*.6];
-  const N=[100+p.tw*5,80],nk=(p.nk+sw)*DEG,up=R2(nk,[0,-1]),hc=[N[0]+up[0]*23,N[1]+up[1]*23],fx=p.tw*4.5;
-  const torso=`M${F1(sl[0]-2)} ${F1(sl[1])} Q${F1((sl[0]+sr[0])/2)} ${F1(sl[1]-5)} ${F1(sr[0]+2)} ${F1(sr[1])} L${F1(117+p.tw*3)} 128 L${F1(83+p.tw*3)} 128Z`;
-  const arm=(S,E,H)=>`<path class="lim" d="M${F1(S[0])} ${F1(S[1])} L${F1(E[0])} ${F1(E[1])} L${F1(H[0])} ${F1(H[1])}"/><circle class="skin" cx="${F1(H[0])}" cy="${F1(H[1])}" r="6"/>`;
-  return `<rect class="chair" x="63" y="36" width="74" height="98" rx="14"/>`
-   +`<path class="neck" d="M${F1(N[0])} ${F1(N[1]+4)} L${F1(N[0]+up[0]*12)} ${F1(N[1]+up[1]*12)}"/>`
-   +`<path class="shirt torso" d="${torso}"/><rect class="desk" x="20" y="124" width="160" height="12" rx="3"/>`
-   +(Math.abs(p.tw)>.05?(sg=>`<path class="a" style="opacity:${F1(Math.abs(p.tw))}" d="M${100-sg*16} 104 q${sg*16} 9 ${sg*32} 0 m${-sg*7} -6 l${sg*7} 6 l${-sg*8} 4"/>`)(Math.sign(p.tw)):'')
-   +arm(sl,el,p.hl)+arm(sr,er,p.hr)
-   +`<g transform="translate(${F1(hc[0])} ${F1(hc[1])}) rotate(${F1(p.nk+sw)})"><circle class="skin" r="15.5"/><path class="hair" d="M-15.5 -1 a15.5 15.5 0 0 1 31 0 q-8 -6 -15.5 -5 q-7.5 -1 -15.5 5z"/>`
-   +`<circle class="face" cx="${F1(fx-5.5)}" cy="2" r="2.1"/><circle class="face" cx="${F1(fx+5.5)}" cy="2" r="2.1"/><path class="smile" d="M${F1(fx-4.5)} 8 q4.5 3.5 9 0"/></g>`;
+/* bonnet à pompon, dans le repère de la tête (rayon r) */
+function figBonnet(r){
+  const k=r/15.5;
+  return `<path class="bon" d="M${F1(-16*k)} ${F1(-3*k)} C${F1(-16*k)} ${F1(-25*k)} ${F1(16*k)} ${F1(-25*k)} ${F1(16*k)} ${F1(-3*k)}Z"/>`
+   +`<rect class="bonb" x="${F1(-17.5*k)}" y="${F1(-7.5*k)}" width="${F1(35*k)}" height="${F1(7*k)}" rx="${F1(3.5*k)}"/><circle class="pom" cx="0" cy="${F1(-22*k)}" r="${F1(5*k)}"/>`;
 }
+const WINDOW=`<rect class="win" x="146" y="14" width="40" height="36" rx="5"/><path class="far" d="M149 50 L161 33 L168 41 L176 29 L184 50Z"/><path class="pom" d="M176 29 L180 35 L176 34 L172 35Z"/>`;
+function steam(now){const o=now?.35+.3*Math.sin(now/500):.4,y=now?Math.sin(now/700)*1.5:0;return `<path class="steam" style="opacity:${F1(o)}" d="M33 ${F1(106+y)} q-3 -4 0 -8 q3 -4 0 -8 M39 ${F1(105-y)} q-3 -4 0 -8"/>`}
+function drawBody(p,now){
+  const br=now?Math.sin(now/760)*.8:0,sw=now?Math.sin(now/1500)*1.4:0,shk=p.shk&&now?Math.sin(now/55)*2.2*p.shk:0;
+  const hip=[100+p.tw*3,128],ang=p.sb*18*DEG,rp=P=>{const v=R2(ang,[P[0]-hip[0],P[1]-hip[1]]);return[hip[0]+v[0],hip[1]+v[1]]};
+  const w=24*(1-.3*Math.abs(p.tw)),cx=100+p.tw*7;
+  const sl=rp([cx-w,86+p.sh+br]),sr=rp([cx+w,86+p.sh+br]),N=rp([100+p.tw*5,80+br*.5+p.sh*.3]);
+  const hl=[p.hl[0]+shk,p.hl[1]-Math.abs(shk)*.5],hr=[p.hr[0]-shk,p.hr[1]-Math.abs(shk)*.5];
+  const el=elbow(sl,hl,-1,p.ein),er=elbow(sr,hr,1,p.ein);
+  const hd=p.nk+sw+p.sb*12,up=R2(hd*DEG,[0,-1]),hc=[N[0]+up[0]*23,N[1]+up[1]*23],fx=p.tw*4.5;
+  const torso=`M${F1(sl[0]-2)} ${F1(sl[1])} Q${F1((sl[0]+sr[0])/2)} ${F1((sl[1]+sr[1])/2-5)} ${F1(sr[0]+2)} ${F1(sr[1])} L${F1(hip[0]+17)} 128 L${F1(hip[0]-17)} 128Z`;
+  const arm=(S,E)=>`<path class="lim" d="M${F1(S[0])} ${F1(S[1])} L${F1(E[0])} ${F1(E[1])}"/>`;
+  const fore=(E,H)=>`<path class="lim" d="M${F1(E[0])} ${F1(E[1])} L${F1(H[0])} ${F1(H[1])}"/>`;
+  const hand=H=>`<circle class="skin" cx="${F1(H[0])}" cy="${F1(H[1])}" r="6"/>`;
+  const arms=arm(sl,el)+arm(sr,er)+fore(el,hl)+fore(er,hr);
+  const blink=now&&p.lid<.2&&(now%4300)<150,closed=p.lid>.5||blink;
+  const eye=x=>closed?`<path class="smile" d="M${F1(x-2.6)} 3.6 q2.6 2 5.2 0"/>`:`<circle class="face" cx="${F1(x)}" cy="3.4" r="2.1"/>`;
+  const head=`<g transform="translate(${F1(hc[0])} ${F1(hc[1])}) rotate(${F1(hd)})"><ellipse class="hair" cx="-13.5" cy="4" rx="4.5" ry="7"/><ellipse class="hair" cx="13.5" cy="4" rx="4.5" ry="7"/><circle class="skin" r="15.5"/>`
+   +figBonnet(15.5)+eye(fx-5.5)+eye(fx+5.5)+`<circle class="blush" cx="${F1(fx-9.5)}" cy="8.5" r="2.6"/><circle class="blush" cx="${F1(fx+9.5)}" cy="8.5" r="2.6"/><path class="smile" d="M${F1(fx-4)} 9.2 q4 3.4 8 0"/></g>`;
+  /* flèches qui montrent le mouvement */
+  let ar='';
+  if(Math.abs(p.nk)>4){const s=Math.sign(p.nk),x=hc[0]+s*22,y=hc[1]-16;ar+=`<path class="a" style="opacity:${F1(Math.min(1,Math.abs(p.nk)/20))}" d="M${F1(x-s*4)} ${F1(y)} q${s*9} 6 ${s*5} 18 m${-s*6} -3 l${s*6} 3 l${s*1} -7"/>`}
+  if(p.sh<-4){const o=F1(Math.min(1,-p.sh/10));ar+=[60,140].map(x=>`<path class="a" style="opacity:${o}" d="M${x} 100 v-18 m-5 5 l5 -5 l5 5"/>`).join('')}
+  if(p.up>.05)ar+=`<path class="a" style="opacity:${F1(p.up)}" d="M100 19 v-14 m-5 5 l5 -5 l5 5"/>`;
+  if(Math.abs(p.tw)>.05){const sg=Math.sign(p.tw);ar+=`<path class="a" style="opacity:${F1(Math.abs(p.tw))}" d="M${100-sg*16} 104 q${sg*16} 9 ${sg*32} 0 m${-sg*7} -6 l${sg*7} 6 l${-sg*8} 4"/>`}
+  if(Math.abs(p.sb)>.05){const sg=Math.sign(p.sb),x=100-sg*34;ar+=`<path class="a" style="opacity:${F1(Math.abs(p.sb))}" d="M${x+sg*6} 70 q${sg*-12} 8 ${sg*-8} 22 m-2 -7 l2 7 l6 -4"/>`}
+  if(shk)ar+=`<path class="a" style="opacity:.7" d="M66 106 l-6 -4 M64 113 l-8 0 M134 106 l6 -4 M136 113 l8 0"/>`;
+  return WINDOW+`<rect class="chair" x="66" y="40" width="68" height="92" rx="14"/>`
+   +`<path class="neck" d="M${F1(N[0])} ${F1(N[1]+4)} L${F1(N[0]+up[0]*12)} ${F1(N[1]+up[1]*12)}"/>`
+   +`<path class="shirt torso" d="${torso}"/>`
+   +`<rect class="desk" x="16" y="124" width="168" height="14" rx="3"/><rect class="mug" x="29" y="110" width="13" height="14" rx="2.5"/><path class="mugh" d="M42 113 q6 0 6 4 q0 4 -6 4"/>`+steam(now)
+   +(p.bh>.5?arms+hand(hl)+hand(hr)+head:head+arms+hand(hl)+hand(hr))+ar;
+}
+/* gros plan sur le visage : les yeux, la mâchoire */
 function drawFace(p,now){
-  const bl=now&&p.lid<.2&&(now%4300)<150?1:0,lid=Math.max(p.lid,bl),ry=6.2*(1-lid),px=p.ey*4+(now?Math.sin(now/900)*.7:0);
-  const eye=x=>lid>.85?`<path class="smile" d="M${x-7} 69 q7 5 14 0"/>`:`<ellipse class="ew" cx="${x}" cy="68" rx="8" ry="${F1(Math.max(.6,ry))}"/><circle class="face" cx="${F1(x+px)}" cy="68" r="${F1(Math.min(3.4,ry*.6+.4))}"/>`;
+  const bl=now&&p.lid<.2&&p.mo<.2&&(now%4300)<150?1:0,lid=Math.max(p.lid,bl),ry=6.2*(1-lid),px=p.ey*4+(now?Math.sin(now/900)*.7:0);
+  const eye=x=>lid>.85?`<path class="smile" d="M${x-7} 75 q7 5 14 0"/>`:`<ellipse class="ew" cx="${x}" cy="74" rx="8" ry="${F1(Math.max(.6,ry))}"/><circle class="face" cx="${F1(x+px)}" cy="74" r="${F1(Math.min(3.4,ry*.6+.4))}"/>`;
+  const mouth=p.mo>.05?`<ellipse class="face" cx="63" cy="${F1(95+p.mo*3)}" rx="${F1(5+3*p.mo)}" ry="${F1(1.5+9*p.mo)}"/>`:`<path class="smile" d="M55 94 q8 5 16 0"/>`;
   return `<circle class="far" cx="168" cy="40" r="9"/><path class="far" d="M126 110 L158 62 L176 86 L188 72 L200 92 V110Z"/>`
-   +`<path class="sight" style="opacity:${F1(p.ey*(1-lid))};stroke-dashoffset:${F1(now?-(now/45)%20:0)}" d="M86 66 L156 66"/>`
-   +`<circle class="skin" cx="62" cy="68" r="38"/><path class="hair" d="M24 64 a38 38 0 0 1 76 -4 q-20 -12 -38 -10 q-20 0 -38 14z"/>`
-   +eye(54)+eye(78)+`<path class="smile" d="M58 88 q8 5 16 0"/>`;
+   +`<path class="sight" style="opacity:${F1(p.ey*(1-lid))};stroke-dashoffset:${F1(now?-(now/45)%20:0)}" d="M88 72 L156 72"/>`
+   +`<ellipse class="hair" cx="27" cy="80" rx="8" ry="14"/><ellipse class="hair" cx="97" cy="80" rx="8" ry="14"/>`
+   +`<g transform="translate(62 70)"><circle class="skin" r="38"/>${figBonnet(38)}</g>`
+   +eye(50)+eye(75)+`<circle class="blush" cx="40" cy="88" r="5"/><circle class="blush" cx="85" cy="88" r="5"/>`+mouth
+   +(p.mo>.5?`<path class="a" style="opacity:${F1(p.mo)}" d="M110 92 h12 m-5 -5 l5 5 l-5 5"/>`:'');
+}
+/* de profil : le double menton */
+function drawProfile(p,now){
+  const br=now?Math.sin(now/760)*.8:0,x=86-9*p.cn,y=62+2*p.cn+br;
+  return WINDOW+`<path class="shirt" d="M28 140 C30 112 52 104 76 103 L98 103 C122 104 132 118 136 140Z"/>`
+   +`<path class="neck" style="stroke-width:20" d="M${F1(x-4)} ${F1(y+18)} L86 106"/>`
+   +`<ellipse class="hair" cx="${F1(x-20)}" cy="${F1(y+8)}" rx="7" ry="12"/><circle class="skin" cx="${F1(x)}" cy="${F1(y)}" r="26"/><circle class="skin" cx="${F1(x+25)}" cy="${F1(y+3)}" r="4.5"/>`
+   +`<ellipse class="skin2" cx="${F1(x-6)}" cy="${F1(y+3)}" rx="5" ry="7"/>`
+   +`<g transform="translate(${F1(x-1)} ${F1(y)}) rotate(-8)">${figBonnet(26)}</g>`
+   +`<circle class="face" cx="${F1(x+15)}" cy="${F1(y+1)}" r="2.4"/><circle class="blush" cx="${F1(x+13)}" cy="${F1(y+11)}" r="4"/><path class="smile" d="M${F1(x+15)} ${F1(y+15)} q4 1.5 7 -1"/>`
+   +`<g style="opacity:${F1(p.cn)}"><path class="crs" d="M${F1(x+5)} ${F1(y+27)} q8 4 14 -2 M${F1(x+7)} ${F1(y+31)} q7 3 12 -1"/>`
+   +`<path class="a" d="M${F1(x+54)} ${F1(y+4)} h-14 m5 -5 l-5 5 l5 5"/></g>`;
+}
+/* les deux mains, poings fermés ou grands ouverts */
+function drawHands(p,now){
+  const op=Math.max(0,Math.min(1,p.op+(now?Math.sin(now/600)*.02:0)));
+  return [-1,1].map(s=>{
+    const cx=100+s*40;let g=`<path class="sleeve" d="M${cx} 142 L${cx} 112"/><ellipse class="skin" cx="${cx}" cy="88" rx="17" ry="18"/>`;
+    [-10.5,-3.5,3.5,10.5].forEach((o,i)=>{const a=[-16,-5,5,16][i]*op*DEG,L=(6+16*op)*[.85,1,.97,.8][i],b=[cx+o,74],t=[b[0]+Math.sin(a)*L,b[1]-Math.cos(a)*L];g+=`<path class="fing2" d="M${F1(b[0])} ${F1(b[1])} L${F1(t[0])} ${F1(t[1])}"/>`});
+    const tb=[cx-s*14,92],tf=[cx+s*2,82],to=[cx-s*28,78],tt=[tf[0]+(to[0]-tf[0])*op,tf[1]+(to[1]-tf[1])*op];
+    g+=`<path class="thumb" d="M${F1(tb[0])} ${F1(tb[1])} L${F1(tt[0])} ${F1(tt[1])}"/><path class="knk" style="opacity:${F1(1-op)}" d="M${cx-13} 76 q13 -4 26 0"/>`;
+    return g;
+  }).join('')+(op>.6?`<g class="a" style="opacity:${F1((op-.6)*2.5)}"><path d="M48 44 l-4 -6 M60 40 v-7 M72 44 l4 -6 M128 44 l-4 -6 M140 40 v-7 M152 44 l4 -6"/></g>`:'');
 }
 function drawWrist(p,now){
   const A=(p.wr*76+(now?Math.sin(now/650)*2.5:0))*DEG,W=[114,74],d=R2(A,[1,0]),n=R2(A,[0,1]);
@@ -1617,7 +1685,8 @@ function drawWrist(p,now){
    +`<g style="opacity:${F1(Math.min(1,Math.abs(p.wr)*1.6))}"><ellipse class="skin2" cx="${F1(o[0])}" cy="${F1(o[1])}" rx="10" ry="15" transform="rotate(${F1(A/DEG)} ${F1(o[0])} ${F1(o[1])})"/>`
    +`<path class="a" style="opacity:.85" d="M${F1(o[0]+28)} ${F1(o[1])} h-12 m5 -5 l-5 5 l5 5"/></g>`;
 }
-function drawFig(k,p,now){return k==='yeux'?drawFace(p,now):k==='poignets'?drawWrist(p,now):drawBody(p,now)}
+const DRAW={yeux:drawFace,machoire:drawFace,menton:drawProfile,poignets:drawWrist,mains:drawHands};
+function drawFig(k,p,now){return(DRAW[k]||drawBody)(p,now)}
 const FIGS=new Set();let figRaf=0;
 function mkFig(el,k,i){const f={el,k,cur:poseOf(k,i),to:null,live:false};FIGS.add(f);el.innerHTML=drawFig(k,f.cur,0);return f}
 function poseTo(f,i,ms){f.from=f.cur;f.to=poseOf(f.k,i);f.t0=performance.now();f.dur=still?0:ms;f.el.dataset.pose=String(i);if(!figRaf)figRaf=requestAnimationFrame(figLoop)}
@@ -1633,21 +1702,45 @@ function figLoop(now){
 }
 function wakeFigs(){if(!figRaf)figRaf=requestAnimationFrame(figLoop)}
 window.__figsvg=(k,i)=>`<svg class="fig" viewBox="0 0 200 140">${drawFig(k,poseOf(k,i),0)}</svg>`;
+/* les exercices : [consigne, secondes, position, répétition, nombre de répétitions] */
+const RP=(n,a,b)=>Array.from({length:n*2},(_,k)=>k%2?[b[0],b[1],1,(k>>1)+1,n]:[a[0],a[1],0,(k>>1)+1,n]);
 const EX={
- nuque:{t:'La nuque',i:"Dos droit, épaules basses. On laisse la tête faire le travail.",s:[["Penche l'oreille droite vers l'épaule. Laisse peser la tête.",15,0],["De l'autre côté. Sans forcer.",15,1]]},
- epaules:{t:'Les épaules',i:"Le grand classique des journées de visio. Cinq fois.",s:Array.from({length:10},(_,k)=>k%2?["Relâche tout d'un coup en soufflant.",3,1]:["Monte les épaules vers les oreilles en inspirant.",3,0])},
- poignets:{t:'Les poignets',i:"Pour les journées clavier-souris. Un bras, puis l'autre.",s:[["Bras droit tendu, paume vers l'avant. L'autre main tire doucement les doigts vers toi.",10,0],["Doigts vers le bas, dos de la main vers l'avant. L'autre main appuie doucement vers toi.",10,1],["Même chose avec le bras gauche, paume vers l'avant.",10,0],["Doigts vers le bas, l'autre main appuie doucement vers toi.",10,1]]},
- dos:{t:'Le dos',i:"Une torsion douce, assise. Le dossier sert d'appui.",s:[["Tourne le buste vers la droite, une main sur le dossier. Le bassin ne bouge pas.",15,0],["Reviens au centre, puis tourne vers la gauche.",15,1]]},
- yeux:{t:'Les yeux',i:"La règle du 20-20-20 : regarder loin, puis rien du tout.",s:[["Regarde le point le plus loin possible. Une fenêtre, idéalement.",20,0],["Ferme les yeux. Ne fais rien d'autre.",10,1]]},
- poitrine:{t:'La poitrine',i:"Pour déplier tout ce que l'ordi a replié. Cinq fois.",s:Array.from({length:10},(_,k)=>k%2?["Relâche les coudes vers l'avant en soufflant.",3,1]:["Mains derrière la tête, ouvre grand les coudes en inspirant.",3,0])}
+ nuque:{g:'h',z:'la nuque',t:'Le chamois curieux',i:"Un chamois penche la tête pour mieux voir. Fais pareil, le regard insistant en moins.",s:[["Penche l'oreille droite vers l'épaule. Laisse peser la tête.",15,0],["De l'autre côté. Sans forcer.",15,1]]},
+ menton:{g:'h',z:'la nuque',t:'Le double menton',i:"Le meilleur exercice pour la nuque, et le moins photogénique. Personne ne regarde.",s:RP(5,["Recule la tête, menton rentré, comme pour te faire un double menton.",3],["Relâche.",3])},
+ yeux:{g:'h',z:'les yeux',t:'Le panorama',i:"La règle du 20-20-20 : regarder loin, puis rien du tout.",s:[["Regarde le point le plus loin possible. Une fenêtre, idéalement.",20,0],["Ferme les yeux. Ne fais rien d'autre.",10,1]]},
+ machoire:{g:'h',z:'la mâchoire',t:'La marmotte au réveil',i:"On serre les dents toute la journée sans s'en rendre compte. Ici, on bâille.",s:RP(5,["Ouvre grand la bouche, comme une marmotte qui sort d'hibernation.",3],["Referme doucement, dents desserrées.",3])},
+ epaules:{g:'b',z:'les épaules',t:'Le sac à dos',i:"Le sac qu'on pose en haut de la montée. Cinq fois.",s:RP(5,["Monte les épaules vers les oreilles en inspirant.",3],["Lâche tout d'un coup en soufflant.",3])},
+ poitrine:{g:'b',z:'la poitrine',t:'Le grand air',i:"Pour déplier tout ce que l'ordi a replié. Cinq fois.",s:RP(5,["Mains derrière la tête, ouvre grand les coudes en inspirant.",3],["Ramène les coudes vers l'avant en soufflant.",3])},
+ dos:{g:'b',z:'le dos',t:"Le coup d'œil en arrière",i:"En montée, on se retourne pour voir le chemin parcouru. Le bassin, lui, reste face au bureau.",s:[["Tourne le buste vers la droite, une main sur le dossier.",15,0],["Reviens au centre, puis tourne vers la gauche.",15,1]]},
+ flanc:{g:'b',z:'les côtés',t:'Le sapin dans le vent',i:"Un bras au ciel, et on plie comme un sapin un jour de vent. Sans casser.",s:[["Bras droit au-dessus de la tête, penche-toi doucement vers la gauche.",15,0],["Change de bras, penche-toi vers la droite.",15,1]]},
+ sommet:{g:'b',z:'tout le corps',t:'Le sommet',i:"Doigts croisés, paumes vers le ciel. On essaie de toucher le plafond.",s:[["Croise les doigts, tends les bras au-dessus de la tête, paumes vers le haut. Grandis-toi.",20,0],["Relâche les bras et secoue les mains.",10,1]]},
+ poignets:{g:'m',z:'les poignets',t:'Les bâtons de marche',i:"Pour les journées clavier-souris. Un bras, puis l'autre.",s:[["Bras droit tendu, paume vers l'avant. L'autre main tire doucement les doigts vers toi.",10,0],["Doigts vers le bas, dos de la main vers l'avant. L'autre main appuie doucement vers toi.",10,1],["Même chose avec le bras gauche, paume vers l'avant.",10,0],["Doigts vers le bas, l'autre main appuie doucement vers toi.",10,1]]},
+ mains:{g:'m',z:'les mains',t:"Les gants qu'on enlève",i:"Après le froid, on dégourdit les doigts. Cinq fois.",s:RP(5,["Serre les poings, fort.",3],["Ouvre grand les mains, doigts bien écartés.",3])}
 };
-const EXK=Object.keys(EX),sr=mulberry(hash(dk+'|etirements')),spool=EXK.slice(),todayEx=[];
-for(let i=0;i<3;i++)todayEx.push(spool.splice(Math.floor(sr()*spool.length),1)[0]);
+/* trois par jour : un pour le buste, un pour la tête, un au choix parmi le reste */
+const EXK=Object.keys(EX),sr=mulberry(hash(dk+'|etirements')),todayEx=[];
+const sPick=a=>a.splice(Math.floor(sr()*a.length),1)[0];
+const grpB=EXK.filter(k=>EX[k].g==='b'),grpH=EXK.filter(k=>EX[k].g==='h'),grpM=EXK.filter(k=>EX[k].g==='m');
+todayEx.push(sPick(grpB),sPick(grpH));todayEx.push(sPick(grpB.concat(grpM)));
 const dur=k=>EX[k].s.reduce((t,x)=>t+x[1],0);
 const fmtDur=s=>s<60?`${s} s`:`${Math.floor(s/60)} min ${pad(s%60)}`;
 const figSvg=k=>`<svg class="fig" viewBox="0 0 200 140" data-pose="0" aria-hidden="true"></svg>`;
-$('#scards').innerHTML=todayEx.map(k=>`<article class="card" data-k="${k}">${figSvg(k)}<h3>${EX[k].t}</h3><p>${EX[k].i}</p><div class="row"><button class="ghost" type="button">Commencer · ${dur(k)} s</button></div></article>`).join('');
+$('#scards').innerHTML=todayEx.map(k=>`<article class="card" data-k="${k}">${figSvg(k)}<p class="kick">${EX[k].z}</p><h3>${fr(EX[k].t)}</h3><p>${fr(EX[k].i)}</p><div class="row"><button class="ghost" type="button">Commencer · ${dur(k)} s</button></div></article>`).join('');
 $('#schain').textContent='Enchaîner les trois · '+fmtDur(todayEx.reduce((t,k)=>t+dur(k),0));
+/* compteur du mois */
+const etirKey=dk.slice(0,7);
+function etirCount(add){
+  let c=null;try{c=JSON.parse(store.get('refuge-etir'))}catch(e){c=null}
+  if(!c||c.m!==etirKey||typeof c.n!=='number')c={m:etirKey,n:0};
+  if(add&&!DEC.preview){c.n++;store.set('refuge-etir',JSON.stringify(c))}
+  return c.n;
+}
+function etirLine(n){
+  if(!n)return'';
+  const tier=n<10?'':n<30?" Le chamois commence à s'inquiéter pour sa place.":n<80?' On te prend pour une guide de montagne.':' Les marmottes viennent prendre des cours.';
+  return fr(`${n} étirement${n>1?'s':''} ce mois-ci.${tier}`);
+}
+$('#smonth').textContent=etirLine(etirCount(false));
 /* aperçu animé des cartes */
 const scards=[...document.querySelectorAll('#scards .card')];
 scards.forEach(c=>{c._f=mkFig(c.querySelector('.fig'),c.dataset.k,0)});
@@ -1655,45 +1748,50 @@ setInterval(()=>{if(still||document.hidden)return;scards.forEach(c=>{if(!c.class
 scards.forEach(c=>{c.addEventListener('mouseenter',()=>c.classList.add('on'));c.addEventListener('mouseleave',()=>c.classList.remove('on'))});
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;so.unobserve(c);c.classList.add('on');setTimeout(()=>{if(!c.matches(':hover'))c.classList.remove('on')},7000)}),{threshold:.6});scards.forEach(c=>so.observe(c))}
 /* séance guidée */
-const sf=$('#sfocus'),sbox=$('#sbox'),stime=$('#stime'),sstep=$('#sstep'),sbari=$('#sbari'),baseTitle=document.title;
+const sf=$('#sfocus'),sbox=$('#sbox'),stime=$('#stime'),sstep=$('#sstep'),sbari=$('#sbari'),snext=$('#snext'),baseTitle=document.title;
 let S=null,sT=null,sOpener=null;
 function chime(big){if(!audio())return;const k=sound==='silence'?.35:1,t=ac.currentTime;[[big?660:880,.16],[big?990:1320,.06]].forEach(([f,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(a*k,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+(big?1.6:.5));o.connect(g);g.connect(master);o.start(t);o.stop(t+(big?1.7:.6))});try{navigator.vibrate&&navigator.vibrate(big?[80,60,80]:60)}catch(e){}}
 function flashBox(){sbox.classList.remove('flash');void sbox.offsetWidth;sbox.classList.add('flash')}
 function showStep(){
   const k=S.q[S.qi],st=EX[k].s[S.si];
-  $('#sct').textContent=S.q.length>1?`Étirement ${S.qi+1} sur ${S.q.length}`:'Étirement';
-  $('#stitle').textContent=EX[k].t;
+  $('#sct').textContent=(S.q.length>1?`Étirement ${S.qi+1} sur ${S.q.length}`:'Étirement')+' · '+EX[k].z;
+  $('#stitle').textContent=fr(EX[k].t);
   if(S.fk!==k){$('#sfig').innerHTML=figSvg(k);S.f=mkFig($('#sfig .fig'),k,-1);S.f.live=true;S.fk=k;wakeFigs()}
   poseTo(S.f,st[2],Math.min(1300,st[1]*450));
   sstep.textContent=fr(st[0]);
+  stime.classList.toggle('rep',!!st[3]);
   S.end=Date.now()+st[1]*1000;S.stepDur=st[1];
   flashBox();
 }
 function sTick(){
-  if(!S)return;
-  const k=S.q[S.qi],rem=Math.max(0,Math.ceil((S.end-Date.now())/1000));
-  stime.textContent=rem;
-  const total=dur(k),done=EX[k].s.slice(0,S.si).reduce((t,x)=>t+x[1],0)+(S.stepDur-(S.end-Date.now())/1000);
+  if(!S||S.done)return;
+  const k=S.q[S.qi],st=EX[k].s[S.si],left=Math.max(0,(S.end-Date.now())/1000),rem=Math.ceil(left);
+  stime.textContent=st[3]?`${st[3]} / ${st[4]}`:rem;
+  const total=dur(k),after=EX[k].s.slice(S.si+1).reduce((t,x)=>t+x[1],0),done=total-after-left;
   sbari.style.width=Math.min(100,done/total*100).toFixed(1)+'%';
-  document.title=`${rem} s · ${EX[k].t}`;
+  const nk=S.q[S.qi+1];snext.textContent=nk&&after+left<=6?fr('Ensuite : '+EX[nk].t):'';
+  document.title=`${Math.ceil(after+left)} s · ${EX[k].t}`;
   if(Date.now()>=S.end)nextStep();
 }
 function nextStep(){
   const k=S.q[S.qi];
   if(S.si<EX[k].s.length-1){S.si++;chime(false);showStep();return}
+  S.count=etirCount(true);
   if(S.qi<S.q.length-1){S.qi++;S.si=0;chime(true);showStep();return}
   finishStretch();
 }
 function finishStretch(){
   clearInterval(sT);sT=null;chime(true);
-  const msgs=["C'est fait. Même un chamois serait jaloux.","Fini. Ton dos te dira merci ce soir.","Voilà. Tu peux retourner t'asseoir. Ah, tu l'étais déjà."];
-  sstep.textContent=fr(msgs[Math.floor(Math.random()*msgs.length)]);stime.textContent='✓';sbari.style.width='100%';
+  const msgs=["C'est fait. Même un chamois serait jaloux.","Fini. Ton dos te dira merci ce soir.","Voilà. Tu peux retourner t'asseoir. Ah, tu l'étais déjà.","Terminé. La chaise n'a rien remarqué.","Fini. Tu repars avec cinq centimètres de plus. À peu près."];
+  sstep.textContent=fr(msgs[Math.floor(Math.random()*msgs.length)]);stime.classList.remove('rep');stime.textContent='✓';sbari.style.width='100%';
+  snext.textContent=etirLine(S.count);$('#smonth').textContent=etirLine(S.count);
+  if(S.f){poseTo(S.f,-1,900)}
   document.title=baseTitle;$('#sskip').hidden=true;$('#sstop').textContent='Fermer';S.done=true;flashBox();
 }
 function openStretch(q){
   audio();if(run)stop();
-  sOpener=document.activeElement;S={q,qi:0,si:0,fk:null};
-  $('#sskip').hidden=false;$('#sstop').textContent='Arrêter';
+  sOpener=document.activeElement;S={q,qi:0,si:0,fk:null,count:etirCount(false)};
+  $('#sskip').hidden=false;$('#sstop').textContent='Arrêter';snext.textContent='';
   setInert(true);sf.hidden=false;showStep();sTick();
   clearInterval(sT);sT=setInterval(sTick,200);$('#sstop').focus();
 }
